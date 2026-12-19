@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>أولى ثانوي • الوحدة الأولى • الدرس الأول | Information and Media</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:clip;max-width:100%}
+body{margin:0;background:#0b1320;color:#0f172a;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button{font-family:inherit}
+input,textarea{font-family:inherit}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:#0f172a;border-bottom:1px solid #1e293b;padding:12px 14px}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.badge{width:40px;height:40px;border-radius:12px;background:#059669;display:grid;place-items:center;flex:none}
+.badge svg{width:22px;height:22px}
+.hd{flex:1;min-width:0}
+.hd h1{margin:0;font-size:14px;font-weight:800;color:#fff;line-height:1.35}
+.hd .sub{font-size:11px;color:#6ee7b7;font-weight:700;margin-top:1px}
+.pill{background:#064e3b;border:1px solid #059669;color:#6ee7b7;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.prog{margin-top:10px;display:flex;align-items:center;gap:9px;max-width:760px;margin-inline:auto}
+.prog .bar{flex:1;height:9px;border-radius:999px;background:#1e293b;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#059669);transition:width .35s}
+.prog .c{font-size:11px;font-weight:900;color:#34d399}
+
+/* layout */
+.wrap{max-width:760px;margin:0 auto;padding:16px 12px 40px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(0,0,0,.9);margin-bottom:14px}
+.card-h{background:linear-gradient(135deg,#0f292e,#0d3b36 45%,#065f46);color:#fff;padding:18px 18px}
+.card-h h2{margin:0;font-size:19px;font-weight:900}
+.card-h h2 .en{font-size:13px;color:#6ee7b7;font-weight:800;display:inline-block;margin-inline-start:6px}
+.card-h p{margin:4px 0 0;font-size:12px;color:#6ee7b7;font-weight:700}
+.card-b{padding:16px}
+
+/* gate */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mk{border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:10px 8px;text-align:center}
+.mk.hi{border-color:#a7f3d0;background:#ecfdf5}
+.mk .t{font-size:11px;font-weight:800;color:#475569;line-height:1.3}
+.mk.hi .t{color:#047857}
+.mk .v{font-size:15px;font-weight:900;margin-top:2px}
+.mk.hi .v{color:#047857}
+.field{margin-top:12px}
+.field label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:5px}
+.field input{width:100%;border:2px solid #e2e8f0;border-radius:14px;padding:12px;font-size:15px;font-weight:800;color:#0f172a;background:#fff}
+.field input:focus{outline:0;border-color:#059669;box-shadow:0 0 0 4px #d1fae5}
+.field input.bad{border-color:#e11d48;background:#fff1f2}
+.start{width:100%;margin-top:14px;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+.start svg{width:18px;height:18px}
+.hint{font-size:11px;font-weight:700;color:#64748b;text-align:center;margin-top:8px}
+
+/* questions */
+.q{padding:14px 16px;border-bottom:1px solid #f1f5f9}
+.q:last-child{border-bottom:0}
+.q-h{display:flex;gap:9px;align-items:flex-start}
+.qn{width:30px;height:30px;border-radius:10px;background:#0f172a;color:#6ee7b7;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none}
+.q-t{flex:1;min-width:0}
+.q-en{font-size:14px;font-weight:800;color:#0f172a;line-height:1.55;margin:0}
+.q-ar{font-size:12.5px;font-weight:700;color:#475569;line-height:1.75;margin:4px 0 0}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tf button{min-height:50px;display:flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;font-size:14px;font-weight:900;color:#1e293b;cursor:pointer}
+.tf button .ar{font-size:11px;color:#64748b}
+.tf button.t.on{border-color:#059669;background:#ecfdf5;color:#065f46}
+.tf button.f.on{border-color:#e11d48;background:#fff1f2;color:#9f1239}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{display:flex;gap:9px;align-items:flex-start;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:11px 12px;text-align:start;cursor:pointer}
+.opt .k{width:24px;height:24px;border-radius:8px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none}
+.opt .oe{display:block;font-size:13px;font-weight:800;color:#1e293b;direction:ltr;text-align:left}
+.opt .oa{display:block;font-size:11.5px;font-weight:700;color:#64748b;margin-top:2px}
+.opt.on{border-color:#059669;background:#ecfdf5}
+.opt.on .k{background:#059669;color:#fff}
+
+/* simulation tasks */
+.sim{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:12px;margin-top:12px}
+.sim-h{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sim-h .t{font-size:13px;font-weight:900;color:#0f172a}
+.sim-h .t .en{font-size:11px;color:#64748b;font-weight:700;display:block}
+.sim-h .b{background:#0f172a;color:#6ee7b7;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sim-h .b.full{background:#059669;color:#fff}
+.sim-note{font-size:11px;font-weight:700;color:#64748b;margin:6px 0 0}
+.pool{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;min-height:44px}
+.chip{background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:8px 11px;font-size:12.5px;font-weight:800;color:#0f172a;cursor:pointer;line-height:1.35}
+.chip.sel{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 3px #fde68a}
+.chip.done{border-color:#a7f3d0;background:#ecfdf5;color:#065f46;cursor:default}
+.chip.bad{animation:shake .35s}
+.chip .en{font-size:11px;color:#475569;display:block;font-weight:700}
+.bins{display:grid;gap:8px;margin-top:10px}
+.bin{border:2px dashed #cbd5e1;border-radius:14px;padding:9px 11px;background:#fff;cursor:pointer}
+.bin .bt{font-size:12px;font-weight:900;color:#334155}
+.bin .bt .en{font-size:10.5px;color:#64748b;font-weight:700;display:block}
+.bin .got{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.bin .got span{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800}
+.bin.hot{border-color:#f59e0b;background:#fffbeb}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* submit */
+.submit{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:16px;text-align:center;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+.submit button{width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+.submit button svg{width:18px;height:18px}
+.submit .n{display:block;font-size:11px;font-weight:700;color:#64748b;margin-top:8px}
+
+/* result */
+#result{display:none}
+#result.on{display:block}
+.res-top{background:linear-gradient(135deg,#065f46,#0d3b36 55%,#0f292e);color:#fff;padding:22px 18px;text-align:center}
+.res-top .aw{width:56px;height:56px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;margin:0 auto 8px}
+.res-top .aw svg{width:30px;height:30px;color:#6ee7b7}
+.res-top h2{margin:0;font-size:20px;font-weight:900}
+.res-top p{margin:4px 0 0;font-size:12px;color:#a7f3d0;font-weight:700}
+.res-name{font-size:17px;font-weight:900;text-align:center;margin-top:14px}
+.res-sub{font-size:12px;font-weight:700;color:#64748b;text-align:center}
+.score{margin:14px auto 0;max-width:320px;border:2px solid #a7f3d0;border-radius:20px;padding:14px;text-align:center;background:#f0fdf4}
+.score .l{font-size:11px;font-weight:900;color:#047857;letter-spacing:1px}
+.score .big{font-size:40px;font-weight:900;color:#047857;line-height:1.1}
+.score .big small{font-size:16px;color:#64748b}
+.score .pc{font-size:12px;font-weight:800;color:#334155}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.parts div{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:6px}
+.parts span{display:block;font-size:10px;color:#64748b;font-weight:800}
+.parts b{font-size:13px;font-weight:900;color:#0f172a;display:block}
+.gfs{margin:12px 0 0;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:800;display:flex;gap:8px;align-items:flex-start;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.gfs svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
+.gfs.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.gfs.bad{background:#fff1f2;color:#9f1239;border-color:#fecdd3}
+.gfs .sub{display:block;font-size:11px;font-weight:700;margin-top:3px}
+
+/* review */
+.rev{padding:16px}
+.rev h3{margin:0 0 4px;font-size:16px;font-weight:900}
+.rev .lead{font-size:12px;font-weight:700;color:#64748b;margin:0 0 12px}
+.wrong{border:1px solid #fecdd3;background:#fff5f6;border-radius:16px;padding:12px;margin-bottom:10px}
+.wrong .tag{display:inline-block;background:#9f1239;color:#fff;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.wrong .qq{font-size:13px;font-weight:800;color:#0f172a;margin:0}
+.wrong .qa{font-size:12px;font-weight:700;color:#475569;margin:3px 0 0}
+.wrong .line{font-size:12px;font-weight:800;margin-top:8px;display:flex;gap:6px;align-items:baseline}
+.wrong .line .lb{color:#64748b;flex:none}
+.wrong .mine{color:#9f1239;text-decoration:line-through}
+.wrong .ok{color:#047857}
+.wrong .why{font-size:11.5px;font-weight:700;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;margin-top:8px;line-height:1.7}
+.perfect{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:14px;text-align:center;font-size:13px;font-weight:900;color:#047857}
+footer{text-align:center;font-size:11px;font-weight:700;color:#64748b;padding:6px 12px 20px}
+footer b{color:#34d399}
+@media (min-width:640px){ .bins{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M8 9h8M8 13h5"/><path d="M12 17v3"/></svg>
+    </div>
+    <div class="hd">
+      <h1>Information and Media — المعلومات والإعلام</h1>
+      <div class="sub">أولى ثانوي • Unit One • Lesson 1</div>
+    </div>
+    <div class="pill num" id="hdr-total">25 Marks</div>
+  </div>
+  <div class="prog">
+    <div class="bar"><i id="prog-bar"></i></div>
+    <div class="c num"><span id="prog-done">0</span> / <span id="prog-total">25</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="exam">
+
+  <section class="card" id="gate">
+    <div class="card-h">
+      <h2>بيانات الطالب <span class="en">Student Information</span></h2>
+      <p>مطلوبة لتسجيل الدرجة في الشيت</p>
+    </div>
+    <div class="card-b">
+      <div class="grid2">
+        <div class="mk"><div class="t">صح وخطأ<br><span class="en" style="font-size:10px">True / False</span></div><div class="v num">5</div></div>
+        <div class="mk"><div class="t">اختيار من متعدد<br><span class="en" style="font-size:10px">Multiple Choice</span></div><div class="v num">5</div></div>
+        <div class="mk hi"><div class="t">مهمة 1: البيانات والمعلومات والمعرفة<br><span class="en" style="font-size:10px">Data • Information • Knowledge</span></div><div class="v num">5</div></div>
+        <div class="mk hi"><div class="t">مهمة 2: أنواع الوسائط<br><span class="en" style="font-size:10px">Types of Media</span></div><div class="v num">5</div></div>
+        <div class="mk hi" style="grid-column:1 / -1"><div class="t">مهمة 3: المعلومات الأولية والثانوية والتحقق المتقاطع<br><span class="en" style="font-size:10px">Primary / Secondary • Cross-checking</span></div><div class="v num">5</div></div>
+      </div>
+
+      <div class="field">
+        <label for="s-name">اسم الطالب <span class="en" style="font-weight:700;color:#64748b">(Student Name)</span> *</label>
+        <input type="text" id="s-name" placeholder="اكتب اسمك بالكامل" autocomplete="name" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="s-num">رقم الطالب <span class="en" style="font-weight:700;color:#64748b">(Student Number)</span> *</label>
+        <input type="text" id="s-num" inputmode="numeric" placeholder="مثال: 12345" autocomplete="off" spellcheck="false">
+      </div>
+
+      <button type="button" class="start" id="btn-start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 8-14 8z"/></svg>
+        ابدأ الاختبار <span class="en" style="font-size:12px;opacity:.9">Start</span>
+      </button>
+      <div class="hint">الاسم ورقم الطالب مطلوبين قبل بدء الأسئلة.</div>
+    </div>
+  </section>
+
+  <div id="exam-body" hidden>
+    <div id="parts"></div>
+
+    <div class="submit">
+      <button type="button" id="btn-submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-8-8-4z"/></svg>
+        سلّم الاختبار
+      </button>
+      <span class="n">بعد التسليم تظهر درجتك، وبعدها مراجعة أخطائك مع التصحيح.</span>
+    </div>
+  </div>
+</main>
+
+<section class="wrap" id="result">
+  <div class="card">
+    <div class="res-top">
+      <div class="aw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div>
+      <h2>تم تسليم الاختبار</h2>
+      <p>درجتك محسوبة، والنتيجة بتتبعت للمدرس</p>
+    </div>
+    <div class="card-b">
+      <div class="res-name" id="res-name">—</div>
+      <div class="res-sub num" id="res-num">رقم الطالب: —</div>
+
+      <div class="score">
+        <div class="l">TOTAL SCORE</div>
+        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">25</span></small></div>
+        <div class="pc">النسبة <span class="num" id="res-pct">0%</span></div>
+        <div class="parts">
+          <div><span>صح وخطأ</span><b class="num" id="res-tf">0 / 5</b></div>
+          <div><span>اختيار من متعدد</span><b class="num" id="res-mcq">0 / 5</b></div>
+          <div><span>البيانات والمعلومات</span><b class="num" id="res-s1">0 / 5</b></div>
+          <div><span>أنواع الوسائط</span><b class="num" id="res-s2">0 / 5</b></div>
+          <div style="grid-column:1 / -1"><span>الأولية والثانوية</span><b class="num" id="res-s3">0 / 5</b></div>
+        </div>
+      </div>
+
+      <div class="gfs" id="gfs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="gfs-tx">جارٍ إرسال الدرجة…</span>
+      </div>
+    </div>
+
+    <div class="rev" id="review">
+      <h3>مراجعة أخطائك <span class="en" style="font-size:12px;color:#64748b">Your mistakes, corrected</span></h3>
+      <p class="lead" id="rev-lead"></p>
+      <div id="rev-items"></div>
+    </div>
+  </div>
+</section>
+
+<footer>أ/ أحمد مشحوت &nbsp;•&nbsp; <b>أولى ثانوي</b> &nbsp;•&nbsp; Information and Media</footer>
+
+<iframe name="gf_target" id="gf_target" title="form target" style="position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none"></iframe>
+<form id="gf_form" method="POST" target="gf_target" style="display:none">
+  <input type="hidden" name="NAME_ENTRY" id="gf-name">
+  <input type="hidden" name="NUM_ENTRY" id="gf-num">
+  <input type="hidden" name="SCORE_ENTRY" id="gf-score">
+  <input type="hidden" name="pageHistory" value="0">
+</form>
+<script>
+/* ====== إعدادات الفورم (تُضبط بعد إنشاء الفورم) ====== */
+const FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSdGQFjlwZCagk2jvK5acWxXfrfZlf5OHNYR2b0pgAO9jFgDhg/formResponse",
+  name: "entry.1896205744",
+  num:  "entry.1084513720",
+  score:"entry.389327732"
+};
+const MAX = 25;
+
+/* ====== صح / خطأ ====== */
+const TF = [
+  { id:'tf1', a:true,
+    en:'Data is facts or matters represented using numbers, characters, or symbols.',
+    ar:'البيانات هي الحقائق أو الأمور التي تُعبَّر عنها باستخدام الأرقام أو الحروف أو الرموز.',
+    why:'ده تعريف البيانات بالحرف من الدرس.' },
+  { id:'tf2', a:false,
+    en:'Information, once created, can be completely erased.',
+    ar:'المعلومة بعد إنشائها يمكن محوها تمامًا.',
+    why:'خاصية الاستمرارية (Persistence) بتقول إن المعلومة بعد إنشائها لا يمكن محوها تمامًا.' },
+  { id:'tf3', a:true,
+    en:'Knowledge is information that has been analysed and organised to help in problem-solving.',
+    ar:'المعرفة هي المعلومات التي تم تحليلها وتنظيمها للمساعدة في حل المشكلات.',
+    why:'ده تعريف المعرفة في الدرس.' },
+  { id:'tf4', a:false,
+    en:'Secondary information is obtained through direct personal experience.',
+    ar:'المعلومات الثانوية يتم الحصول عليها من خلال التجربة الشخصية المباشرة.',
+    why:'التجربة الشخصية المباشرة دي معلومات أولية (Primary). الثانوية بتتوصلك من طرف ثالث زي كتاب أو صحيفة.' },
+  { id:'tf5', a:true,
+    en:'A USB flash drive is an example of recording media.',
+    ar:'ذاكرة USB مثال على وسائط التسجيل (Recording media).',
+    why:'وسائط التسجيل بتُستخدم لتسجيل وتخزين المعلومات، ومنها الفلاشة والـDVD والتخزين السحابي.' }
+];
+
+/* ====== اختيار من متعدد ====== */
+const MCQ = [
+  { id:'mc1', a:0,
+    en:'Which of the following is an example of data on its own?',
+    ar:'أي مما يلي يُعد مثالًا على البيانات وحدها؟',
+    opts:[
+      { en:'23', ar:'23' },
+      { en:'The temperature today is 23°C', ar:'درجة الحرارة اليوم 23 درجة' },
+      { en:'Tomorrow will be colder than today', ar:'غدًا سيكون أبرد من اليوم' },
+      { en:'The weather forecast for the week', ar:'توقعات الطقس للأسبوع' }
+    ],
+    why:'23 رقم لوحده من غير معنى = بيانات. أما «درجة الحرارة اليوم 23» فبقى له معنى = معلومات.' },
+  { id:'mc2', a:1,
+    en:'Which characteristic means information can be copied many times without losing quality?',
+    ar:'أي خاصية تعني أن المعلومة يمكن نسخها مرات كثيرة دون فقدان في الجودة؟',
+    opts:[
+      { en:'Persistence', ar:'الاستمرارية' },
+      { en:'Reproducibility', ar:'القابلية للتكرار' },
+      { en:'Propagation', ar:'الانتشار' },
+      { en:'Media literacy', ar:'محو الأمية الإعلامية' }
+    ],
+    why:'القابلية للتكرار (Reproducibility): نسخ المعلومة بسهولة وبتكرار دون خسارة كبيرة في الجودة.' },
+  { id:'mc3', a:2,
+    en:'What is media literacy?',
+    ar:'ما هي محو الأمية الإعلامية (Media Literacy)؟',
+    opts:[
+      { en:'The ability to use a computer and the internet', ar:'القدرة على استخدام الكمبيوتر والإنترنت' },
+      { en:'The ability to record information on a USB drive', ar:'القدرة على تسجيل المعلومات على فلاشة' },
+      { en:'The ability to accurately interpret information obtained from media', ar:'القدرة على التفسير الدقيق للمعلومات التي نحصل عليها من وسائل الإعلام' },
+      { en:'The ability to send information quickly to many people', ar:'القدرة على إرسال المعلومات بسرعة لكثير من الناس' }
+    ],
+    why:'محو الأمية الإعلامية = التفسير الدقيق للمعلومات اللي بتيجي من وسائل الإعلام.' },
+  { id:'mc4', a:1,
+    en:'Which of the following is primary information?',
+    ar:'أي مما يلي يُعد معلومات أولية؟',
+    opts:[
+      { en:'A newspaper article about a scientist experiment', ar:'مقال في جريدة عن تجربة عالم' },
+      { en:'The results of an experiment you carried out yourself', ar:'نتائج تجربة قمت بها بنفسك' },
+      { en:'A TV report about a school', ar:'تقرير تلفزيوني عن مدرسة' },
+      { en:'A textbook chapter', ar:'فصل في كتاب مدرسي' }
+    ],
+    why:'الأولية بتيجي من تجربة شخصية مباشرة أو بحث وتجارب قمت بها بنفسك.' },
+  { id:'mc5', a:3,
+    en:'Two websites give different information about the same event. What is the correct step?',
+    ar:'موقعان يعطيان معلومتين مختلفتين عن نفس الحدث. ما الخطوة الصحيحة؟',
+    opts:[
+      { en:'Believe the faster website', ar:'أصدّق الموقع الأسرع' },
+      { en:'Share both at once', ar:'أنشر الاثنين فورًا' },
+      { en:'Ignore the information', ar:'أتجاهل المعلومة' },
+      { en:'Cross-check with other sources to judge accuracy', ar:'أتحقق بمقارنتها بمصادر أخرى لتحديد دقتها (التحقق المتقاطع)' }
+    ],
+    why:'التحقق المتقاطع (Cross-checking): مقارنة المعلومة بمصادر أخرى لتحديد درجة دقتها وموثوقيتها.' }
+];
+
+/* ====== المهام العملية ====== */
+const SIMS = [
+  { id:'s1', marks:5,
+    title:'البيانات والمعلومات والمعرفة',
+    en:'Sort each item: Data, Information or Knowledge',
+    note:'اضغط على البطاقة، وبعدها اضغط على التصنيف الصحيح.',
+    bins:[ {id:'data', t:'بيانات', en:'Data'}, {id:'info', t:'معلومات', en:'Information'}, {id:'know', t:'معرفة', en:'Knowledge'} ],
+    items:[
+      { id:'s1i1', t:'23', en:'23', bin:'data', why:'رقم لوحده من غير معنى = بيانات.' },
+      { id:'s1i2', t:'اسم «أحمد»', en:'The name "Ahmed"', bin:'data', why:'اسم من غير معنى إضافي = بيانات.' },
+      { id:'s1i3', t:'درجة الحرارة اليوم 23°م', en:'The temperature today is 23°C', bin:'info', why:'الرقم بقى له معنى = معلومات.' },
+      { id:'s1i4', t:'الرطوبة 40%', en:'Humidity is 40%', bin:'info', why:'قيمة لها معنى للمستقبل = معلومات.' },
+      { id:'s1i5', t:'تحليل بيانات 10 سنوات يبيّن أن الصيف يزداد حرارة', en:'Analysing 10 years of data shows summers are getting hotter', bin:'know', why:'تحليل وتنظيم للمعلومات للمساعدة في حل مشكلة = معرفة.' }
+    ] },
+  { id:'s2', marks:5,
+    title:'أنواع الوسائط',
+    en:'Classify each medium: Expression, Propagation or Recording',
+    note:'وسائط التعبير / وسائط النقل والانتشار / وسائط التسجيل.',
+    bins:[ {id:'expr', t:'وسائط التعبير', en:'Expression'}, {id:'prop', t:'النقل والانتشار', en:'Propagation'}, {id:'rec', t:'وسائط التسجيل', en:'Recording'} ],
+    items:[
+      { id:'s2i1', t:'صورة', en:'A photo', bin:'expr', why:'الصورة وسيلة للتعبير عن المعلومة.' },
+      { id:'s2i2', t:'صحيفة', en:'A newspaper', bin:'prop', why:'الصحيفة وسيط لنقل وانتشار المعلومة.' },
+      { id:'s2i3', t:'فلاشة USB', en:'A USB flash drive', bin:'rec', why:'الفلاشة لتسجيل وتخزين المعلومات.' },
+      { id:'s2i4', t:'بث راديو', en:'A radio broadcast', bin:'prop', why:'الراديو وسيط لنقل المعلومة وانتشارها.' },
+      { id:'s2i5', t:'مقطع فيديو', en:'A video clip', bin:'expr', why:'الفيديو وسيلة للتعبير عن المعلومة.' }
+    ] },
+  { id:'s3', marks:5,
+    title:'المعلومات الأولية والثانوية والتحقق المتقاطع',
+    en:'Primary, Secondary or Cross-checking',
+    note:'صنّف كل بطاقة: معلومات أولية / ثانوية / تحقق متقاطع.',
+    bins:[ {id:'prim', t:'معلومات أولية', en:'Primary'}, {id:'sec', t:'معلومات ثانوية', en:'Secondary'}, {id:'cross', t:'تحقق متقاطع', en:'Cross-checking'} ],
+    items:[
+      { id:'s3i1', t:'نتائج استبيان وزّعته بنفسك', en:'Results of a survey you carried out yourself', bin:'prim', why:'تجربة شخصية مباشرة = معلومات أولية.' },
+      { id:'s3i2', t:'مقال في جريدة عن تجربة عالم', en:'A newspaper article about a scientist experiment', bin:'sec', why:'وصلتك من طرف ثالث = معلومات ثانوية.' },
+      { id:'s3i3', t:'تقرير تجربة أجريتها في معمل المدرسة', en:'The report of an experiment you did in the school lab', bin:'prim', why:'أجريتها بنفسك = معلومات أولية.' },
+      { id:'s3i4', t:'كتاب مدرسي يشرح موضوعًا', en:'A textbook explaining a topic', bin:'sec', why:'الكتاب طرف ثالث = معلومات ثانوية.' },
+      { id:'s3i5', t:'مقارنة معلومتين متعارضتين بمصادر أخرى', en:'Comparing two conflicting claims with other sources', bin:'cross', why:'ده بالحرف التحقق المتقاطع (Cross-checking).' }
+    ] }
+];
+</script>
+<script>
+/* ================= الحالة ================= */
+const state = { started:false, submitted:false, name:'', num:'', tf:{}, mcq:{}, sims:{} };
+SIMS.forEach(s => { state.sims[s.id] = { placed:{}, sel:null, wrong:0 }; });
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ================= الأصوات ================= */
+let AC = null;
+document.addEventListener('pointerdown', function(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }, { once:true });
+function tone(f, s, d, type, v){
+  if(!AC) return;
+  try{
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type||'sine'; o.frequency.value = f;
+    o.connect(g); g.connect(AC.destination);
+    const t0 = AC.currentTime + s;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v||0.05, t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+d);
+    o.start(t0); o.stop(t0+d+0.03);
+  }catch(e){}
+}
+function sfx(k){
+  if(k==='ok'){ tone(523,0,0.12); tone(659,0.09,0.12); tone(784,0.18,0.22); }
+  else if(k==='bad'){ tone(196,0,0.16,'sawtooth',0.04); }
+  else { tone(620,0,0.07,'triangle',0.045); }
+}
+
+/* ================= الرسم ================= */
+function tfHtml(q, i){
+  const v = state.tf[q.id];
+  return '<div class="q" id="w-'+q.id+'">'+
+    '<div class="q-h"><span class="qn num">'+(i+1)+'</span><div class="q-t">'+
+      '<p class="q-en en">'+esc(q.en)+'</p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
+      '<div class="tf">'+
+        '<button type="button" class="t'+(v===true?' on':'')+'" data-tf="'+q.id+'" data-val="1">✔ <span>True</span><span class="ar">صح</span></button>'+
+        '<button type="button" class="f'+(v===false?' on':'')+'" data-tf="'+q.id+'" data-val="0">✘ <span>False</span><span class="ar">خطأ</span></button>'+
+      '</div>'+
+    '</div></div></div>';
+}
+function mcqHtml(q, i){
+  const v = state.mcq[q.id];
+  const letters = ['أ','ب','ج','د'];
+  return '<div class="q" id="w-'+q.id+'">'+
+    '<div class="q-h"><span class="qn num">'+(i+1)+'</span><div class="q-t">'+
+      '<p class="q-en en">'+esc(q.en)+'</p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
+      '<div class="opts">'+ q.opts.map(function(o,j){
+        return '<button type="button" class="opt'+(v===j?' on':'')+'" data-mcq="'+q.id+'" data-opt="'+j+'">'+
+          '<span class="k">'+letters[j]+'</span><span><span class="oe">'+esc(o.en)+'</span><span class="oa">'+esc(o.ar)+'</span></span>'+
+        '</button>';
+      }).join('') +
+      '</div>'+
+    '</div></div></div>';
+}
+function simHtml(sim){
+  const st = state.sims[sim.id];
+  const placedCount = sim.items.filter(function(i){ return st.placed[i.id]; }).length;
+  const pool = sim.items.filter(function(i){ return !st.placed[i.id]; });
+  const chip = function(i){
+    return '<button type="button" class="chip'+(st.sel===i.id?' sel':'')+'" data-sim="'+sim.id+'" data-item="'+i.id+'">'+esc(i.t)+'<span class="en">'+esc(i.en)+'</span></button>';
+  };
+  return '<div class="sim" id="sim-'+sim.id+'">'+
+    '<div class="sim-h"><div class="t">'+esc(sim.title)+'<span class="en">'+esc(sim.en)+'</span></div>'+
+      '<div class="b num'+(placedCount===sim.marks?' full':'')+'">'+placedCount+' / '+sim.marks+'</div></div>'+
+    '<p class="sim-note">'+esc(sim.note)+'</p>'+
+    '<div class="pool">'+(pool.length? pool.map(chip).join('') : '<span class="sim-note" style="margin:0">خلصت كل البطاقات ✓</span>')+'</div>'+
+    '<div class="bins">'+ sim.bins.map(function(b){
+      const got = sim.items.filter(function(i){ return st.placed[i.id] && i.bin===b.id; });
+      return '<div class="bin'+(st.sel?' hot':'')+'" data-sim="'+sim.id+'" data-bin="'+b.id+'">'+
+        '<div class="bt">'+esc(b.t)+'<span class="en">'+esc(b.en)+'</span></div>'+
+        '<div class="got">'+got.map(function(i){ return '<span>'+esc(i.t)+'</span>'; }).join('')+'</div></div>';
+    }).join('') +'</div>'+
+  '</div>';
+}
+function sectionHtml(title, en, body, extra){
+  return '<section class="card"><div class="card-h"><h2>'+title+' <span class="en">'+en+'</span></h2>'+
+    (extra? '<p>'+extra+'</p>':'') +'</div><div class="card-b">'+body+'</div></section>';
+}
+function renderExam(){
+  $('parts').innerHTML =
+    sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), 'ضع علامة أمام العبارة الصحيحة وعلامة أمام العبارة الخاطئة • 5 Marks') +
+    sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), 'اختر إجابة واحدة لكل سؤال • 5 Marks') +
+    sectionHtml('المهام العملية','Practical Tasks', SIMS.map(simHtml).join(''), 'كل مهمة 5 درجات: اضغط على البطاقة ثم على التصنيف الصحيح');
+  updateProgress();
+}
+
+/* ================= التقدم ================= */
+function units(){
+  let done = 0, total = 0;
+  TF.forEach(function(q){ total++; if(state.tf[q.id]!==undefined) done++; });
+  MCQ.forEach(function(q){ total++; if(state.mcq[q.id]!==undefined) done++; });
+  SIMS.forEach(function(s){ const st = state.sims[s.id];
+    s.items.forEach(function(i){ total++; if(st.placed[i.id]) done++; }); });
+  return { done: done, total: total };
+}
+function updateProgress(){
+  const u = units();
+  $('prog-done').textContent = u.done;
+  $('prog-total').textContent = u.total;
+  $('prog-bar').style.width = Math.round(u.done/u.total*100)+'%';
+}
+
+/* ================= الأحداث ================= */
+document.addEventListener('click', function(e){
+  const t = e.target;
+  const tf = t.closest && t.closest('[data-tf]');
+  if(tf){ const id = tf.getAttribute('data-tf');
+    state.tf[id] = tf.getAttribute('data-val') === '1';
+    sfx('click'); refreshQ(id); updateProgress(); return; }
+
+  const mc = t.closest && t.closest('[data-mcq]');
+  if(mc){ const id = mc.getAttribute('data-mcq');
+    state.mcq[id] = Number(mc.getAttribute('data-opt'));
+    sfx('click'); refreshQ(id); updateProgress(); return; }
+
+  const chip = t.closest && t.closest('.chip');
+  if(chip){ const sid = chip.getAttribute('data-sim');
+    state.sims[sid].sel = chip.getAttribute('data-item'); sfx('click'); redrawSim(sid); return; }
+
+  const bin = t.closest && t.closest('.bin');
+  if(bin){
+    const sid = bin.getAttribute('data-sim'), bid = bin.getAttribute('data-bin');
+    const st = state.sims[sid];
+    if(!st.sel) return;
+    const sim = SIMS.filter(function(s){return s.id===sid;})[0];
+    const item = sim.items.filter(function(i){return i.id===st.sel;})[0];
+    if(item.bin === bid){
+      st.placed[item.id] = true; st.sel = null; sfx('ok'); redrawSim(sid); updateProgress();
+    } else {
+      st.wrong++; st.sel = null; sfx('bad'); redrawSim(sid);
+    }
+    return;
+  }
+
+  if(t.closest('#btn-start')){ startExam(); return; }
+  if(t.closest('#btn-submit')){ submitExam(); return; }
+  if(t.closest('#cf-go')){ hideConfirm(); finishExam(); return; }
+  if(t.closest('#cf-back')){ hideConfirm(); return; }
+});
+
+function refreshQ(id){
+  const q = TF.filter(function(x){return x.id===id;})[0];
+  if(q){ const el = $('w-'+id); if(el) el.outerHTML = tfHtml(q, TF.indexOf(q)); return; }
+  const m = MCQ.filter(function(x){return x.id===id;})[0];
+  if(m){ const el = $('w-'+id); if(el) el.outerHTML = mcqHtml(m, MCQ.indexOf(m)); }
+}
+function redrawSim(id){
+  const sim = SIMS.filter(function(s){return s.id===id;})[0];
+  const el = $('sim-'+id);
+  if(el) el.outerHTML = simHtml(sim);
+}
+
+/* ================= البداية ================= */
+function startExam(){
+  const nameEl = $('s-name'), numEl = $('s-num');
+  const name = nameEl.value.trim(), num = numEl.value.trim();
+  nameEl.classList.remove('bad'); numEl.classList.remove('bad');
+  if(name.length < 3){ nameEl.classList.add('bad'); sfx('bad'); nameEl.focus(); return; }
+  if(num.length < 2){ numEl.classList.add('bad'); sfx('bad'); numEl.focus(); return; }
+  state.name = name; state.num = num; state.started = true;
+  $('gate').hidden = true;
+  $('exam-body').hidden = false;
+  sfx('ok');
+  const first = document.querySelector('#parts .card');
+  if(first && first.scrollIntoView) first.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ================= التسليم ================= */
+function missingTheory(){
+  return TF.filter(function(q){return state.tf[q.id]===undefined;})
+    .concat(MCQ.filter(function(q){return state.mcq[q.id]===undefined;}));
+}
+function missingSims(){
+  return SIMS.filter(function(s){ return s.items.some(function(i){ return !state.sims[s.id].placed[i.id]; }); });
+}
+function submitExam(){
+  if(!state.started){ startExam(); return; }
+  const miss = missingTheory();
+  if(miss.length){
+    sfx('bad');
+    const el = $('w-'+miss[0].id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    alertBox('فيه سؤال لسه ما اتجاوبش', 'جاوب على كل أسئلة صح/خطأ والاختيار من متعدد قبل التسليم.');
+    return;
+  }
+  const ms = missingSims();
+  if(ms.length){ showConfirm(ms); return; }
+  finishExam();
+}
+function alertBox(title, msg){
+  hideConfirm();
+  const d = document.createElement('div');
+  d.className = 'cf'; d.id = 'cf';
+  d.innerHTML = '<div class="cf-box"><h3>'+esc(title)+'</h3><p class="cf-note">'+esc(msg)+'</p>'+
+    '<div class="cf-act"><button type="button" id="cf-back">رجوع</button></div></div>';
+  document.body.appendChild(d);
+}
+function showConfirm(sims){
+  hideConfirm();
+  const d = document.createElement('div');
+  d.className = 'cf'; d.id = 'cf';
+  d.innerHTML = '<div class="cf-box"><h3>قبل ما تسلّم</h3>'+
+    '<p class="cf-lead">الأسئلة النظرية كاملة ✓، بس فيه مهام عملية لسه ما اكتملتش:</p>'+
+    '<ul>'+sims.map(function(s){
+      const st = state.sims[s.id];
+      const done = s.items.filter(function(i){return st.placed[i.id];}).length;
+      return '<li><b>'+esc(s.title)+':</b> عملت '+done+' من '+s.marks+'، وهتاخد '+done+' من '+s.marks+' درجات.</li>';
+    }).join('')+'</ul>'+
+    '<p class="cf-note">لو سلّمت دلوقتي، الدرجة بتتحسب من اللي عملته.</p>'+
+    '<div class="cf-act"><button type="button" id="cf-go">سلّم على أي حال</button><button type="button" id="cf-back">رجوع أكمل</button></div></div>';
+  document.body.appendChild(d);
+}
+function hideConfirm(){ const el = $('cf'); if(el) el.parentNode.removeChild(el); }
+
+/* ================= النتيجة ================= */
+function scoreAll(){
+  const tf = TF.filter(function(q){ return state.tf[q.id] === q.a; }).length;
+  const mcq = MCQ.filter(function(q){ return state.mcq[q.id] === q.a; }).length;
+  const per = {};
+  SIMS.forEach(function(s){ per[s.id] = s.items.filter(function(i){ return state.sims[s.id].placed[i.id]; }).length; });
+  const simTotal = per.s1 + per.s2 + per.s3;
+  return { tf: tf, mcq: mcq, per: per, simTotal: simTotal, total: tf + mcq + simTotal };
+}
+function finishExam(){
+  state.submitted = true;
+  const sc = scoreAll();
+  const pct = Math.round(sc.total / MAX * 100);
+  $('res-name').textContent = state.name;
+  $('res-num').textContent = 'رقم الطالب: ' + state.num;
+  $('res-score').textContent = sc.total;
+  $('res-max').textContent = MAX;
+  $('res-pct').textContent = pct + '%';
+  $('res-tf').textContent = sc.tf + ' / 5';
+  $('res-mcq').textContent = sc.mcq + ' / 5';
+  $('res-s1').textContent = sc.per.s1 + ' / 5';
+  $('res-s2').textContent = sc.per.s2 + ' / 5';
+  $('res-s3').textContent = sc.per.s3 + ' / 5';
+  renderReview();
+  $('exam').hidden = true;
+  $('result').classList.add('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+  sfx('ok');
+  const scoreText = sc.total + ' / ' + MAX + ' (' + pct + '%) - TF: ' + sc.tf + '/5 | MCQ: ' + sc.mcq +
+    '/5 | Data: ' + sc.per.s1 + '/5 | Media: ' + sc.per.s2 + '/5 | Sources: ' + sc.per.s3 + '/5';
+  sendScore(scoreText);
+}
+
+/* ================= مراجعة الأخطاء ================= */
+function renderReview(){
+  const out = [];
+  TF.forEach(function(q,i){
+    if(state.tf[q.id] === q.a) return;
+    const mine = state.tf[q.id] === undefined ? 'لم تجب' : (state.tf[q.id] ? 'صح / True' : 'خطأ / False');
+    out.push('<div class="wrong"><span class="tag">صح وخطأ • س'+(i+1)+'</span>'+
+      '<p class="qq en">'+esc(q.en)+'</p><p class="qa">'+esc(q.ar)+'</p>'+
+      '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+mine+'</span></div>'+
+      '<div class="line"><span class="lb">الصحيح:</span><span class="ok">'+(q.a?'صح / True':'خطأ / False')+'</span></div>'+
+      '<div class="why">'+esc(q.why)+'</div></div>');
+  });
+  MCQ.forEach(function(q,i){
+    if(state.mcq[q.id] === q.a) return;
+    const mine = state.mcq[q.id] === undefined ? 'لم تجب' : esc(q.opts[state.mcq[q.id]].en) + ' — ' + esc(q.opts[state.mcq[q.id]].ar);
+    out.push('<div class="wrong"><span class="tag">اختيار من متعدد • س'+(i+1)+'</span>'+
+      '<p class="qq en">'+esc(q.en)+'</p><p class="qa">'+esc(q.ar)+'</p>'+
+      '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+mine+'</span></div>'+
+      '<div class="line"><span class="lb">الصحيح:</span><span class="ok">'+esc(q.opts[q.a].en)+' — '+esc(q.opts[q.a].ar)+'</span></div>'+
+      '<div class="why">'+esc(q.why)+'</div></div>');
+  });
+  SIMS.forEach(function(sim){
+    sim.items.forEach(function(it){
+      if(state.sims[sim.id].placed[it.id]) return;
+      const bin = sim.bins.filter(function(b){return b.id===it.bin;})[0];
+      out.push('<div class="wrong"><span class="tag">'+esc(sim.title)+'</span>'+
+        '<p class="qq en">'+esc(it.en)+'</p><p class="qa">'+esc(it.t)+'</p>'+
+        '<div class="line"><span class="lb">التصنيف الصحيح:</span><span class="ok">'+esc(bin.t)+' — '+esc(bin.en)+'</span></div>'+
+        '<div class="why">'+esc(it.why)+'</div></div>');
+    });
+  });
+  $('rev-lead').textContent = out.length
+    ? ('عندك ' + out.length + ' إجابة محتاجة مراجعة من ' + MAX + '. كل واحدة تحت فيها الإجابة الصحيحة والسبب.')
+    : '';
+  $('rev-items').innerHTML = out.length ? out.join('') :
+    '<div class="perfect">ما شاء الله — كل الإجابات صحيحة ✓<br><span class="en" style="font-size:12px">No mistakes to review.</span></div>';
+}
+
+/* ================= الإرسال للفورم ================= */
+let gfStarted = false;
+function setGF(kind, html){
+  const b = $('gfs');
+  b.className = 'gfs' + (kind==='ok' ? ' ok' : kind==='bad' ? ' bad' : '');
+  const ic = b.querySelector('svg');
+  if(ic) ic.style.display = (kind==='wait') ? '' : 'none';
+  $('gfs-tx').innerHTML = html;
+}
+function sendScore(scoreText){
+  if(!FORM.action){ setGF('bad', 'لم يتم ربط نموذج Google بعد.'); return; }
+  $('gf-name').value = state.name;
+  $('gf-num').value = state.num;
+  $('gf-score').value = scoreText;
+  setGF('wait', 'جارٍ إرسال الدرجة…');
+  const frame = $('gf_target');
+  let settled = false;
+  frame.addEventListener('load', function(){
+    if(!gfStarted) return;
+    settled = true;
+    setGF('ok', 'تم إرسال درجتك ✓<span class="sub">لو المدرس ما استلمهاش، قول له أو ابعتله صورة من الشاشة دي.</span>');
+  });
+  gfStarted = true;
+  try { $('gf_form').action = FORM.action; $('gf_form').submit(); } catch(e){}
+  setTimeout(function(){
+    if(!settled) setGF('bad', 'ما قدرناش نتأكد إن الدرجة وصلت<span class="sub">خد صورة من الشاشة دي وابتعتها للمدرس.</span>');
+  }, 14000);
+}
+
+/* ================= تشغيل ================= */
+(function init(){
+  const f = $('gf_form');
+  const set = function(id, nm){ const el = $(id); if(el) el.name = nm; };
+  set('gf-name', FORM.name); set('gf-num', FORM.num); set('gf-score', FORM.score);
+  renderExam();
+})();
+</script>
+</body>
+</html>
