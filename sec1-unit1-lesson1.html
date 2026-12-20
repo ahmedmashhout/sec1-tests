@@ -799,17 +799,69 @@
       box.classList.remove("hidden");
     }
 
-    function startExam() {
-      const numVal = arDigitsToLatin($("studentNumber").value);
+/* ---- gate: validate the student number against the teacher's list ---- */
+    const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+    function digitsOnly(s){
+      return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);})
+        .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);})
+        .replace(/\s+/g,'');
+    }
+    async function checkNumber(num){
+      try{
+        const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:'no-store'});
+        const data = await res.json();
+        if(res.ok && data && data.ok === true && typeof data.found === 'boolean') return {ok:true, found:data.found, grade:data.grade||data.class||null};
+        if(data && data.ok === false && data.error === 'rate_limited') return {ok:false, rate:true};
+        return {ok:false};
+      }catch(e){ return {ok:false}; }
+    }
+    const MSG_NEED = 'اكتب اسمك ورقم الطالب الأول للدخول للامتحان.<span style="display:block;font-size:11px;opacity:.85">Please enter your name and student number first.</span>';
+    const MSG_NOT_FOUND = 'الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد.<span style="display:block;font-size:11px;opacity:.85">This number is not on the teacher\u2019s list. Check it, or ask Mr Ahmed.</span>';
+    const MSG_TRY = 'مش عارفين نتأكد من رقمك دلوقتي. اضغط «ابدأ الاختبار» تاني بعد لحظة.<span style="display:block;font-size:11px;opacity:.85">We could not confirm your number just now. Please try again in a moment.</span>';
+    function gateBox(){
+      let b = document.getElementById('gate-msg');
+      if(!b){
+        b = document.createElement('div');
+        b.id = 'gate-msg';
+        b.style.cssText = 'margin-top:10px;border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:800;line-height:1.7;display:none';
+        const num = document.getElementById('s-num') || document.getElementById('studentNumber');
+        const field = num ? num.closest('.field') : null;
+        if(field && field.parentNode) field.parentNode.insertBefore(b, field.nextSibling);
+        else document.querySelector('.card-b').appendChild(b);
+      }
+      return b;
+    }
+    function gateShow(html, tone){
+      const b = gateBox();
+      b.style.display = 'block';
+      b.style.background = (tone === 'bad') ? '#fff1f2' : '#fffbeb';
+      b.style.color = (tone === 'bad') ? '#9f1239' : '#92400e';
+      b.style.border = '1px solid ' + ((tone === 'bad') ? '#fecdd3' : '#fde68a');
+      b.innerHTML = html;
+    }
+    function gateHide(){ const b = document.getElementById('gate-msg'); if(b) b.style.display = 'none'; }
+
+    async function startExam() {
+      if (window.__gateBusy) return;
+      const numVal = digitsOnly($("studentNumber").value);
       const nameVal = $("studentName").value.trim().replace(/\s+/g, " ");
-      if (!nameVal || !/^\d{3,6}$/.test(numVal)) {
-        gateMsg(
-          "اكتب اسمك ورقم الطالب (3 إلى 6 أرقام) للدخول للامتحان.<span class='en block mt-1'>Please enter your name and a 3-6 digit student number before starting.</span>",
-          "bad"
-        );
+      $("step1Error").classList.add("hidden");
+      if (!nameVal || !/^\d{2,8}$/.test(numVal)) {
+        gateMsg(MSG_NEED, "bad");
         return;
       }
-      $("step1Error").classList.add("hidden");
+      const btn = $("startBtn");
+      const btnHTML = btn.innerHTML;
+      window.__gateBusy = true;
+      btn.disabled = true;
+      btn.innerHTML = '<span>بيتحقق من رقمك…</span>';
+      let res = await checkNumber(numVal);
+      if (!res.ok) res = await checkNumber(numVal);
+      window.__gateBusy = false;
+      btn.disabled = false;
+      btn.innerHTML = btnHTML;
+      if (!res.ok) { gateMsg(MSG_TRY, "warn"); return; }
+      if (!res.found) { gateMsg(MSG_NOT_FOUND, "bad"); $("studentNumber").focus(); return; }
       acceptedStudent = { name: nameVal, number: numVal };
       $("activeStudentName").textContent = nameVal;
       $("activeStudentNumber").textContent = numVal;
