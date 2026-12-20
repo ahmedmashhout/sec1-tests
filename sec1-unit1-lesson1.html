@@ -710,8 +710,8 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
           </div>
           <div class="text-xs sm:text-sm font-extrabold text-right">
-            <div id="sheetStatusAr">جاهز للتسجيل التلقائي (فعّل GOOGLE_FORM_CONFIG عند الربط)</div>
-            <div id="sheetStatusEn" class="en text-left">Local preview mode • Enable GOOGLE_FORM_CONFIG for sheet sync</div>
+            <div id="sheetStatusAr">هيتبعت للشيت بعد التسليم</div>
+            <div id="sheetStatusEn" class="en text-left">Your score is sent to the sheet when you submit</div>
           </div>
         </div>
       </div>
@@ -725,14 +725,58 @@
      * Set enabled: true and replace actionUrl & entry IDs when ready.
      */
     const GOOGLE_FORM_CONFIG = {
-      enabled: false,
-      actionUrl: "https://docs.google.com/forms/d/e/REPLACE_WITH_SEC1_FORM_ID/formResponse",
+      enabled: true,
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdGQFjlwZCagk2jvK5acWxXfrfZlf5OHNYR2b0pgAO9jFgDhg/formResponse",
       entries: {
-        studentName: "entry.000000001",
-        studentNumber: "entry.000000002",
-        score: "entry.000000003"
+        studentName: "entry.1896205744",
+        studentNumber: "entry.1084513720",
+        score: "entry.389327732"
       }
     };
+
+    /* الإرسال عن طريق iframe مخفي: بنعرف إنه وصل لما الـiframe يحمّل صفحة جوجل. */
+    function postToForm(params, timeoutMs) {
+      return new Promise(function (resolve) {
+        var name = "gform_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+        var iframe = document.createElement("iframe");
+        iframe.name = name;
+        iframe.setAttribute("aria-hidden", "true");
+        iframe.style.cssText = "position:absolute;width:0;height:0;border:0;visibility:hidden";
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = GOOGLE_FORM_CONFIG.actionUrl;
+        form.target = name;
+        form.style.display = "none";
+        params.forEach(function (v, k) {
+          var i = document.createElement("input");
+          i.type = "hidden"; i.name = k; i.value = v;
+          form.appendChild(i);
+        });
+        var done = false;
+        function finish(ok) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          try { form.remove(); } catch (e) {}
+          setTimeout(function () { try { iframe.remove(); } catch (e) {} }, 2000);
+          resolve(ok);
+        }
+        var timer = setTimeout(function () { finish(false); }, timeoutMs || 15000);
+        var blankReady = false;
+        function start() {
+          if (done) return;
+          document.body.appendChild(form);
+          try { form.submit(); } catch (e) { finish(false); }
+        }
+        iframe.addEventListener("load", function () {
+          if (!blankReady) { blankReady = true; start(); return; }
+          finish(true);
+        });
+        iframe.src = "about:blank";
+        document.body.appendChild(iframe);
+        setTimeout(function () { if (!blankReady) { blankReady = true; start(); } }, 150);
+      });
+    }
 
     const MAX_SCORE = 25;
     const $ = (id) => document.getElementById(id);
@@ -894,14 +938,22 @@
           GOOGLE_FORM_CONFIG.entries.score,
           total + " / " + MAX_SCORE + " (" + pct + "%) - Theory: " + (mcqScore + tfScore) + "/10 | DIK: " + fl + "/5 | InfoLab: " + py + "/5 | MediaLab: " + ai + "/5"
         );
-        fetch(GOOGLE_FORM_CONFIG.actionUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: payload.toString()
-        }).catch((err) => console.error(err));
-        $("sheetStatusAr").textContent = "تم تسجيل الدرجة بنجاح في الشيت";
-        $("sheetStatusEn").textContent = "Score recorded successfully in the Google Form sheet";
+        const sendScore = function () {
+          $("sheetStatusAr").textContent = "بيتم إرسال النتيجة للشيت…";
+          $("sheetStatusEn").textContent = "Sending your score…";
+          postToForm(payload).then(function (ok) {
+            if (ok) {
+              $("sheetStatusAr").textContent = "تم التسجيل ✓";
+              $("sheetStatusEn").textContent = "Recorded in the sheet ✓";
+            } else {
+              $("sheetStatusAr").innerHTML = 'الإرسال ما وصلش — <button type="button" id="resendScoreBtn" style="text-decoration:underline;font-weight:800">إعادة الإرسال</button>';
+              $("sheetStatusEn").textContent = "Submission did not reach the sheet — tap resend";
+              const rb = document.getElementById("resendScoreBtn");
+              if (rb) rb.addEventListener("click", sendScore);
+            }
+          });
+        };
+        sendScore();
       }
 
       $("step2Exam").classList.add("hidden");
