@@ -208,6 +208,36 @@ button,input,textarea{font-family:inherit}
 .perfect{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:14px;text-align:center;font-size:13.5px;font-weight:900;color:#047857}
 footer{text-align:center;font-size:11.5px;font-weight:700;color:#94a3b8;padding:6px 12px 24px}
 footer b{color:#34d399}
+
+/* real-life tasks */
+.q-en{font-size:15.5px}.q-ar{font-size:14.5px;color:#1e293b}
+.story{direction:rtl;text-align:right;margin:0 0 10px}
+.story h3{margin:0;font-size:17px;font-weight:900}
+.story p{margin:4px 0 0;font-size:14px;font-weight:700;color:#475569}
+.story small{display:block;direction:ltr;text-align:left;font-size:11.5px;color:#64748b;margin-top:4px}
+.cases{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.cases button{border:2px solid #cbd5e1;background:#fff;border-radius:10px;padding:7px 2px;font-size:12px;font-weight:900;color:#334155;cursor:pointer}
+.cases button.done{background:#ecfdf5;border-color:#6ee7b7}
+.cases button.cur{border-color:#0f172a;background:#0f172a;color:#fff}
+.dev{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px;text-align:center}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw button{border:2px solid #cbd5e1;background:#f8fafc;border-radius:14px;padding:10px 6px;font-size:13px;font-weight:800;color:#334155;cursor:pointer}
+.sw button b{display:block;font-size:15px}
+.sw button.on{border-color:#059669;background:#d1fae5;color:#065f46}
+.out{margin-top:10px;border-radius:14px;padding:12px;background:#f1f5f9;font-weight:900;font-size:15px}
+.out .ic{display:block;font-size:44px;line-height:1.3;filter:grayscale(1);opacity:.4}
+.out.on{background:#fef9c3}.out.on .ic{filter:none;opacity:1}
+.out.on.ring .ic{animation:ring .5s linear infinite}
+.out.on.spin .ic{animation:spin 1.2s linear infinite;width:max-content;margin:0 auto}
+@keyframes ring{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.out .ic{animation:none!important}}
+.ask{margin:12px 0 8px;font-size:15px;font-weight:900}
+.ans{display:flex;gap:8px}
+.ans button{flex:1;border:2px solid #94a3b8;background:#fff;border-radius:12px;padding:12px 4px;font-size:14px;font-weight:900;color:#0f172a;cursor:pointer}
+.ans button.sel{border-color:#059669;background:#059669;color:#fff}
+.ans button[disabled]{cursor:default}
+.tt tr.cur td{background:#fef3c7}
 </style>
 </head>
 <body>
@@ -468,9 +498,9 @@ const SIMS = {
       en:'The OR gate outputs 1 when:',
       ar:'بوابة OR يكون خرجها 1 عندما:',
       opts:[
-        { en:'both inputs are 1', ar:'المدخلان الاتنين = 1' },
-        { en:'at least one input is 1', ar:'مدخل واحد على الأقل = 1' },
-        { en:'both inputs are 0', ar:'المدخلان الاتنين = 0' }
+        { en:'both inputs are 1', ar:'لازم الزرارين الاتنين' },
+        { en:'at least one input is 1', ar:'أي زرار واحد يكفي (أو الاتنين)' },
+        { en:'both inputs are 0', ar:'لما محدش يضغط' }
       ],
       a:1,
       model:'at least one input is 1 — مدخل واحد على الأقل = 1.'
@@ -487,9 +517,9 @@ const SIMS = {
       en:'The AND gate outputs 1 when:',
       ar:'بوابة AND يكون خرجها 1 عندما:',
       opts:[
-        { en:'all inputs are 1', ar:'كل المدخلات = 1' },
-        { en:'at least one input is 1', ar:'مدخل واحد على الأقل = 1' },
-        { en:'all inputs are 0', ar:'كل المدخلات = 0' }
+        { en:'all inputs are 1', ar:'لما كل الشروط تتحقق' },
+        { en:'at least one input is 1', ar:'لما شرط واحد يكفي' },
+        { en:'all inputs are 0', ar:'لما ولا شرط يتحقق' }
       ],
       a:0,
       model:'all inputs are 1 — كل المدخلات = 1.'
@@ -592,140 +622,80 @@ async function startExam(){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-/* ===================== رسم الدوائر ===================== */
-function circuitSvg(s){
-  if(s.key === 'ha'){
-    return '<svg viewBox="0 0 300 150" role="img" aria-label="Half adder circuit">'+
-      '<text class="lbl" x="6" y="49" text-anchor="start">A</text>'+
-      '<text class="lbl" x="6" y="109" text-anchor="start">B</text>'+
-      '<line class="wire" id="ha-a" x1="20" y1="45" x2="70" y2="45"/>'+
-      '<line class="wire" id="ha-b" x1="20" y1="105" x2="70" y2="105"/>'+
-      '<rect class="gate" x="70" y="15" width="180" height="120" rx="16"/>'+
-      '<path class="gate" d="M84,31 H98 A14,14 0 0 1 98,59 H84 Z"/>'+
-      '<text class="gtx" x="118" y="50" style="text-anchor:start;font-size:11px">AND</text>'+
-      '<path class="gate" d="M84,91 Q92,105 84,119 Q106,119 114,105 Q106,91 84,91 Z"/>'+
-      '<text class="gtx" x="118" y="109" style="text-anchor:start;font-size:10px">OR + NOT</text>'+
-      '<line class="wire" id="ha-c" x1="250" y1="45" x2="272" y2="45"/>'+
-      '<line class="wire" id="ha-s" x1="250" y1="105" x2="272" y2="105"/>'+
-      '<circle class="lamp" id="ha-lampc" cx="284" cy="45" r="12"/>'+
-      '<circle class="lamp" id="ha-lamps" cx="284" cy="105" r="12"/>'+
-      '<text class="lbl" x="284" y="49" style="font-size:11px">C</text>'+
-      '<text class="lbl" x="284" y="109" style="font-size:11px">S</text>'+
-      '<text class="lbl" x="284" y="70" style="font-size:9px;fill:#64748b">Carry</text>'+
-      '<text class="lbl" x="284" y="130" style="font-size:9px;fill:#64748b">Sum</text>'+
-    '</svg>';
+/* ===================== المهام الواقعية ===================== */
+const REAL = {
+  or:{title:'🔔 جرس البيت', story:'عندك زرارين للجرس: واحد على باب العمارة وواحد على باب الشقة. اعرف الجرس بيرن إمتى.',
+      a:'زرار العمارة', b:'زرار الشقة', on:'مضغوط', off:'سايبه', icon:'🔔', fx:'ring', yes:'الجرس بيرن', no:'الجرس ساكت',
+      q:'الجرس رن؟', opts:['لأ = 0','أيوه = 1']},
+  and:{title:'🌀 الغسالة', story:'الغسالة ليها شرطين أمان: الباب، وزرار التشغيل. اعرف هي بتلف إمتى.',
+      a:'الباب', b:'زرار التشغيل', on:'مقفول / مضغوط', off:'مفتوح / سايبه', icon:'🌀', fx:'spin', yes:'الغسالة بتلف', no:'الغسالة واقفة',
+      q:'الغسالة اشتغلت؟', opts:['لأ = 0','أيوه = 1']},
+  ha:{title:'⚽ عدّ الكور', story:'عندك صندوقين، كل صندوق يا فاضي يا فيه كورة واحدة. الدايرة بتعد الكور وتكتب العدد بالأصفار والآحاد (ثنائي).',
+      a:'صندوق A', b:'صندوق B', on:'فيه كورة', off:'فاضي', icon:'⚽', fx:'', q:'عدّيت كام كورة؟', opts:['ولا كورة','كورة واحدة','كورتين']}
+};
+function rowWhy(s,i){
+  const a=s.rows[i][0], b=s.rows[i][1];
+  return 'A='+a+', B='+b+' → '+(s.key==='ha' ? 'C='+(a&b)+', S='+(a^b) : 'X='+(s.key==='or'?(a|b):(a&b)));
+}
+function rowWhyAr(s,i){
+  const n=s.rows[i][0]+s.rows[i][1];
+  if(s.key==='or') return n ? 'فيه زرار واحد على الأقل مضغوط، فالجرس يرن' : 'محدش ضاغط، فالجرس ساكت';
+  if(s.key==='and') return n===2 ? 'الشرطين الاتنين اتحققوا، فالغسالة تلف' : 'فيه شرط ناقص، فالغسالة واقفة';
+  return 'عدد الكور '+n+' ويتكتب بالثنائي '+['00','01','10'][n];
+}
+function curRow(s){ return s.in[0]*2 + s.in[1]; }
+function answered(s,i){ return s.out[0].length>1 ? s.ans[i][0]!==null : s.ans[i]!==null; }
+function picked(s,i){
+  if(!answered(s,i)) return null;
+  return s.key==='ha' ? s.ans[i][0]*2+s.ans[i][1] : s.ans[i];
+}
+function deviceHtml(s){
+  const r=REAL[s.key], a=s.in[0], b=s.in[1], n=a+b;
+  const sw=[r.a,r.b].map(function(name,i){
+    const v=s.in[i];
+    return '<button type="button" class="'+(v?'on':'')+'" data-tog="'+s.key+'" data-i="'+i+'" aria-pressed="'+!!v+'">'+name+'<b>'+(v?r.on:r.off)+'</b><span class="num">'+'AB'[i]+' = '+v+'</span></button>';
+  }).join('');
+  let out;
+  if(s.key==='ha'){
+    out='<div class="out'+(n?' on':'')+'"><span class="ic">'+(n===2?'⚽⚽':'⚽')+'</span>'+(n===0?'الصندوقين فاضيين':n===1?'كورة واحدة':'كورتين')+'</div>';
+  } else {
+    const x = s.key==='or' ? (a|b) : (a&b);
+    out='<div class="out '+r.fx+(x?' on':'')+'"><span class="ic">'+r.icon+'</span>'+(x?r.yes:r.no)+'</div>';
   }
-  const gatePath = (s.key === 'and')
-    ? '<path class="gate" d="M104,10 H132 A45,45 0 0 1 132,100 H104 Z"/>'
-    : '<path class="gate" d="M104,10 Q124,55 104,100 Q152,100 178,55 Q152,10 104,10 Z"/>';
-  const gtx = (s.key === 'and') ? 'AND' : 'OR';
-  return '<svg viewBox="0 0 300 110" role="img" aria-label="' + gtx + ' gate">'+
-    '<text class="lbl" x="6" y="30" text-anchor="start">A</text>'+
-    '<text class="lbl" x="6" y="86" text-anchor="start">B</text>'+
-    '<line class="wire" id="'+s.key+'-a" x1="20" y1="34" x2="104" y2="34"/>'+
-    '<line class="wire" id="'+s.key+'-b" x1="20" y1="82" x2="104" y2="82"/>'+
-    gatePath+
-    '<text class="gtx" x="136" y="60">'+gtx+'</text>'+
-    '<line class="wire" id="'+s.key+'-x" x1="178" y1="55" x2="246" y2="55"/>'+
-    '<circle class="lamp" id="'+s.key+'-lamp" cx="262" cy="55" r="14"/>'+
-    '<text class="lbl" x="262" y="60" style="font-size:11px">X</text>'+
-  '</svg>';
-}
-function simOut(s, a, b){
-  if(s.key === 'or') return [a|b];
-  if(s.key === 'and') return [a&b];
-  return [a&b, a^b];
-}
-function togBtn(s, i){
-  const v = s.in[i];
-  const lab = (i === 0) ? 'A' : 'B';
-  return '<button type="button" class="tog'+(v?' on':'')+'" data-tog="'+s.key+'" data-i="'+i+'">'+lab+' = '+v+'</button>';
-}
-function rowWhy(s, i){
-  const r = s.rows[i], a = r[0], b = r[1];
-  if(s.key === 'or') return 'A=' + a + ', B=' + b + ' → X=' + (a|b);
-  if(s.key === 'and') return 'A=' + a + ', B=' + b + ' → X=' + (a&b);
-  return 'A=' + a + ', B=' + b + ' → C=' + (a&b) + ', S=' + (a^b);
-}
-function rowWhyAr(s, i){
-  const r = s.rows[i], a = r[0], b = r[1];
-  if(s.key === 'or'){
-    return (a|b) ? 'مدخل واحد على الأقل = 1، فبوابة OR تخرج 1' : 'المدخلين الاتنين = 0، فبوابة OR تخرج 0';
-  }
-  if(s.key === 'and'){
-    return (a&b) ? 'كل المدخلات = 1، فبوابة AND تخرج 1' : 'فيه مدخل = 0، فبوابة AND تخرج 0';
-  }
-  return 'الحمل C = ' + (a&b) + ' والمجموع S = ' + (a^b);
+  return '<div class="dev"><div class="sw">'+sw+'</div>'+out+'</div>';
 }
 function ttHtml(s){
-  const multi = s.out[0].length > 1;
-  let h = '<table class="tt" id="tt-'+s.key+'"><thead><tr>';
-  s.cols.forEach(function(c){ h += '<th>'+c+'</th>'; });
-  h += '</tr></thead><tbody>';
-  s.rows.forEach(function(r, i){
-    const cls = s.rowOk ? (s.rowOk[i] ? ' class="ok"' : ' class="bad"') : '';
-    h += '<tr id="row-'+s.key+'-'+i+'"'+cls+'>';
-    r.forEach(function(v){ h += '<td class="num">'+v+'</td>'; });
-    s.out[i].forEach(function(_, j){
-      const val = multi ? s.ans[i][j] : s.ans[i];
-      h += '<td class="cell">'+
-        '<button type="button" class="bit'+(val===0?' sel':'')+'" data-bit="'+s.key+'" data-row="'+i+'" data-col="'+j+'" data-v="0"'+(s.checked?' disabled':'')+'>0</button>'+
-        '<button type="button" class="bit'+(val===1?' sel':'')+'" data-bit="'+s.key+'" data-row="'+i+'" data-col="'+j+'" data-v="1"'+(s.checked?' disabled':'')+'>1</button>'+
-      '</td>';
-    });
-    h += '</tr>';
-    if(s.fb[i]) h += '<tr><td colspan="'+s.cols.length+'" style="border:0;padding:0 0 9px"><div class="fbline '+s.fb[i].cls+'">'+s.fb[i].t+'</div></td></tr>';
+  let h='<table class="tt"><thead><tr>'+s.cols.map(function(c){ return '<th>'+c+'</th>'; }).join('')+'</tr></thead><tbody>';
+  s.rows.forEach(function(r,i){
+    const cls = s.rowOk ? (s.rowOk[i]?'ok':'bad') : (i===curRow(s)?'cur':'');
+    const vals = s.out[i].map(function(_,j){ const v = s.out[0].length>1 ? s.ans[i][j] : s.ans[i]; return v===null?'؟':v; });
+    h+='<tr class="'+cls+'">'+r.concat(vals).map(function(v){ return '<td class="num">'+v+'</td>'; }).join('')+'</tr>';
+    if(s.fb[i]) h+='<tr><td colspan="'+s.cols.length+'" style="border:0"><div class="fbline '+s.fb[i].cls+'">'+s.fb[i].t+'</div></td></tr>';
   });
-  h += '</tbody></table>';
-  return h;
+  return h+'</tbody></table>';
 }
 function ruleHtml(s){
   return '<div class="rule"><p>'+esc(s.rule.en)+'<span class="ar">'+esc(s.rule.ar)+'</span></p>'+
-    s.rule.opts.map(function(o, j){
+    s.rule.opts.map(function(o,j){
       return '<button type="button" class="ropt'+(s.ruleAns===j?' on':'')+'" data-rule="'+s.key+'" data-opt="'+j+'"'+(s.checked?' disabled':'')+'>'+esc(o.en)+'<span class="ar">'+esc(o.ar)+'</span></button>';
-    }).join('')+'</div>';
+    }).join('')+(s.fbRule?'<div class="fbline '+s.fbRule.cls+'">'+esc(s.fbRule.t)+'</div>':'')+'</div>';
 }
 function simHtml(s){
+  const r=REAL[s.key], cur=curRow(s);
+  const cases=s.rows.map(function(_,i){
+    return '<button type="button" class="'+(i===cur?'cur':answered(s,i)?'done':'')+'" data-case="'+s.key+'" data-row="'+i+'">حالة '+(i+1)+(answered(s,i)?' ✓':'')+'</button>';
+  }).join('');
+  const opts=r.opts.map(function(t,v){
+    return '<button type="button" class="'+(picked(s,cur)===v?'sel':'')+'" data-ans="'+s.key+'" data-v="'+v+'"'+(s.checked?' disabled':'')+'>'+t+'</button>';
+  }).join('');
   return '<div class="sim" id="sim-'+s.key+'">'+
-    '<div class="sim-h"><span class="sim-tag">'+esc(s.tag)+'</span><div class="sim-t">'+
-      '<p class="sim-en">'+esc(s.en)+'</p><p class="sim-ar">'+esc(s.ar)+'</p></div></div>'+
-    '<div class="cir">'+circuitSvg(s)+'<div class="togs">'+togBtn(s,0)+togBtn(s,1)+'</div><div class="live" id="live-'+s.key+'"></div></div>'+
+    '<div class="story"><h3>'+r.title+'</h3><p>'+r.story+'</p><small>'+esc(s.name)+'</small></div>'+
+    '<div class="cases">'+cases+'</div>'+deviceHtml(s)+
+    '<p class="ask">'+r.q+'</p><div class="ans">'+opts+'</div>'+
     ttHtml(s)+ruleHtml(s)+
-    '<div class="sim-row"><button type="button" class="btn-check" data-check="'+s.key+'">تحقق / Check</button>'+
-      '<span class="sim-score num" id="score-'+s.key+'">'+s.marks+' / 5</span></div>'+
-    (s.checked ? '<div class="sim-note">الدرجة اتسجلت في أول تحقق. أي تعديل بعد كده للتدريب بس.</div>' : '')+
+    '<div class="sim-row"><button type="button" class="btn-check" data-check="'+s.key+'">صحّح المهمة</button><span class="sim-score num" id="score-'+s.key+'">'+s.marks+' / 5</span></div>'+
+    (s.checked?'<div class="sim-note">الدرجة اتسجلت من أول تصحيح. تقدر تجرّب المفاتيح للمراجعة.</div>':'')+
   '</div>';
-}
-function simLive(k){
-  const s = SIMS[k];
-  const a = s.in[0], b = s.in[1];
-  const out = simOut(s, a, b);
-  const setOn = function(id, on){ const el = $(id); if(el) el.classList.toggle('on', !!on); };
-  if(s.key === 'ha'){
-    setOn('ha-a', a); setOn('ha-b', b);
-    setOn('ha-c', out[0]); setOn('ha-s', out[1]);
-    setOn('ha-lampc', out[0]); setOn('ha-lamps', out[1]);
-    const lv = $('live-ha');
-    if(lv) lv.innerHTML = '<b>A='+a+', B='+b+' → '+a+' + '+b+' = '+(a+b)+' → C='+out[0]+', S='+out[1]+'</b>'+
-      '<span class="ar">'+(out[0] ? 'الحمل = 1 لأن المدخلين الاتنين 1.' : 'الحمل = 0 لأن مش المدخلين الاتنين 1.')+' المجموع = '+out[1]+'.</span>'+
-      '<span class="en" style="display:block;font-size:11px;color:#475569">Carry is 1 only when both inputs are 1. Sum is 1 when exactly one input is 1.</span>';
-  } else {
-    setOn(k+'-a', a); setOn(k+'-b', b);
-    setOn(k+'-x', out[0]); setOn(k+'-lamp', out[0]);
-    const lv = $('live-'+k);
-    const reason = (s.key === 'or')
-      ? ((out[0]) ? 'مدخل واحد على الأقل = 1' : 'المدخلين الاتنين = 0')
-      : ((out[0]) ? 'كل المدخلات = 1' : 'فيه مدخل = 0');
-    const en = (s.key === 'or')
-      ? ((out[0]) ? 'at least one input is 1' : 'both inputs are 0')
-      : ((out[0]) ? 'all inputs are 1' : 'one input is 0');
-    if(lv) lv.innerHTML = '<b>A='+a+', B='+b+' → X='+out[0]+'</b>'+
-      '<span class="ar">'+reason+'، فالخرج = '+out[0]+'.</span>'+
-      '<span class="en" style="display:block;font-size:11px;color:#475569">'+en+' → X = '+out[0]+'</span>';
-  }
-  const tr = $('row-'+k+'-'+s.rows.findIndex(function(r){ return r[0]===a && r[1]===b; }));
-  for(let i=0;i<s.rows.length;i++){ const row = $('row-'+k+'-'+i); if(row && !s.checked) row.classList.remove('cur'); }
-  if(tr && !s.checked) tr.classList.add('cur');
 }
 /* ===================== رسم الأسئلة ===================== */
 function shortScore(q){
@@ -779,19 +749,15 @@ function sectionHtml(title, en, body, extra){
     (extra? '<p>'+extra+'</p>':'') +'</div><div class="card-b">'+body+'</div></section>';
 }
 function simsIntro(){
-  return '<div class="live" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46;margin-bottom:14px">'+
-    '<b>طريقة الشغل:</b> حرّك المدخلات A و B وشوف اللمبة والجدول بيتغيروا، وبعدها املا خانات الخرج في جدول الحقيقة، واختار القاعدة، واضغط «تحقق».<br>'+
-    '<span class="en" style="font-size:11px;color:#047857">Flip A and B and watch the circuit and the table react. Then fill the output cells, choose the rule, and press Check.</span></div>';
+  return '<div class="live" style="direction:rtl;text-align:right;margin-bottom:14px;font-size:14px">كل مهمة 3 خطوات:<br>1. بص على الجهاز في كل حالة وجاوب (الجدول بيتملي لوحده).<br>2. اختار القاعدة.<br>3. اضغط «صحّح المهمة».<br><b>يعني إيه؟</b> 1 = شغال أو مضغوط، و0 = مطفي أو سايبه.</div>';
 }
-
 function renderExam(){
   $('parts').innerHTML =
     sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), '5 Marks • اختر صح (True) أو خطأ (False)') +
     sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), '5 Marks • اختر الإجابة الأدق') +
     sectionHtml('اكتب المصطلح','Write the Term', TERMS.map(function(q,i){ return shortHtml(q,i,'T','term'); }).join(''), '5 Marks • اكتب المصطلح العلمي (عربي أو إنجليزي)') +
     sectionHtml('أكمل','Complete', FILL.map(function(q,i){ return shortHtml(q,i,'C','fill'); }).join(''), '5 Marks • أكمل الكلمة الناقصة') +
-    sectionHtml('المحاكاة التفاعلية','Interactive Simulations', simsIntro() + SIM_ORDER.map(function(k){ return simHtml(SIMS[k]); }).join(''), '<span class="num">15</span> Marks • كل محاكاة <span class="num">5</span> درجات: <span class="num">4</span> لجدول الحقيقة + <span class="num">1</span> للقاعدة');
-  SIM_ORDER.forEach(simLive);
+    sectionHtml('مهام من الحياة','Real-life Tasks', simsIntro() + SIM_ORDER.map(function(k){ return simHtml(SIMS[k]); }).join(''), '<span class="num">15</span> Marks • كل محاكاة <span class="num">5</span> درجات: <span class="num">4</span> لجدول الحقيقة + <span class="num">1</span> للقاعدة');
   updateProgress();
 }
 
@@ -805,7 +771,7 @@ function updateProgress(){
   MCQ.forEach(function(q){ if(state.mcq[q.id]!==undefined) done++; });
   TERMS.forEach(function(q){ if((state.short[q.id]||'').trim()) done++; });
   FILL.forEach(function(q){ if((state.short[q.id]||'').trim()) done++; });
-  done += simMarksTotal();
+  done += SIM_ORDER.reduce(function(n,k){ return n + (SIMS[k].checked?5:0); }, 0);
   $('prog-done').textContent = done;
   $('prog-total').textContent = total;
   $('prog-bar').style.width = Math.round(done/total*100)+'%';
@@ -816,7 +782,6 @@ function rerenderSim(k){
   const el = $('sim-'+k);
   if(!el) return;
   el.outerHTML = simHtml(SIMS[k]);
-  simLive(k);
 }
 function alertBox(title, msg){
   hideConfirm();
@@ -828,8 +793,8 @@ function checkSim(k){
   const s = SIMS[k];
   const multi = s.out[0].length > 1;
   const filled = s.rows.every(function(_, i){ return multi ? (s.ans[i][0]!==null && s.ans[i][1]!==null) : s.ans[i]!==null; });
-  if(!filled){ alertBox('الجدول لسه ناقص','كمّل كل خانات الخرج في جدول الحقيقة الأول، وبعدها اضغط تحقق.'); return; }
-  if(s.ruleAns===null){ alertBox('اختار القاعدة','اختار إجابة السؤال اللي تحت الجدول (قاعدة عمل البوابة).'); return; }
+  if(!filled){ alertBox('لسه فيه حالات','جاوب على الأربع حالات الأول، وبعدها اضغط «صحّح المهمة».'); return; }
+  if(s.ruleAns===null){ alertBox('اختار القاعدة','فاضل سؤال القاعدة اللي تحت الجدول.'); return; }
   let rows = 0;
   s.rowOk = s.rows.map(function(_, i){
     const want = s.out[i];
@@ -1016,29 +981,17 @@ document.addEventListener('click', function(e){
   if(mc){ const id = mc.getAttribute('data-mcq'); state.mcq[id] = Number(mc.getAttribute('data-opt')); refreshQ(id); updateProgress(); return; }
 
   const tog = t.closest('[data-tog]');
-  if(tog){
-    const k = tog.getAttribute('data-tog'); const i = Number(tog.getAttribute('data-i'));
-    const s2 = SIMS[k];
-    s2.in[i] = s2.in[i] ? 0 : 1;
-    tog.classList.toggle('on', !!s2.in[i]);
-    tog.textContent = (i === 0 ? 'A' : 'B') + ' = ' + s2.in[i];
-    simLive(k); return;
-  }
-  const bit = t.closest('[data-bit]');
-  if(bit){
-    const k = bit.getAttribute('data-bit');
-    const row = Number(bit.getAttribute('data-row'));
-    const col = Number(bit.getAttribute('data-col'));
-    const v = Number(bit.getAttribute('data-v'));
-    const s2 = SIMS[k];
+  if(tog){ const k=tog.getAttribute('data-tog'), i=Number(tog.getAttribute('data-i')); SIMS[k].in[i]=SIMS[k].in[i]?0:1; rerenderSim(k); return; }
+  const cs = t.closest('[data-case]');
+  if(cs){ const k=cs.getAttribute('data-case'); SIMS[k].in=SIMS[k].rows[Number(cs.getAttribute('data-row'))].slice(); rerenderSim(k); return; }
+  const an = t.closest('[data-ans]');
+  if(an){
+    const k=an.getAttribute('data-ans'), s2=SIMS[k], v=Number(an.getAttribute('data-v')), row=curRow(s2);
     if(s2.checked) return;
-    if(s2.out[0].length > 1) s2.ans[row][col] = v; else s2.ans[row] = v;
-    const cell = bit.parentElement;
-    if(cell){
-      Array.prototype.forEach.call(cell.querySelectorAll('.bit'), function(b2){
-        b2.classList.toggle('sel', Number(b2.getAttribute('data-v')) === v);
-      });
-    }
+    s2.ans[row] = k==='ha' ? [v>>1, v&1] : v;
+    rerenderSim(k);
+    const next = s2.rows.findIndex(function(_,i){ return !answered(s2,i); });
+    if(next>=0) setTimeout(function(){ if(!s2.checked && curRow(s2)===row){ s2.in=s2.rows[next].slice(); rerenderSim(k); } }, 700);
     return;
   }
   const rule = t.closest('[data-rule]');
