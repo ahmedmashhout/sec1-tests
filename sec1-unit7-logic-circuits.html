@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>الأولى الثانوي • الوحدة السابعة • Logic Circuits</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:clip;max-width:100%;margin:0;background:linear-gradient(180deg,#09111f 0%,#0f1c2e 100%);color:#0f172a;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;-webkit-tap-highlight-color:transparent;min-height:100vh}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+button,input,textarea{font-family:inherit}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(15,23,42,.95);backdrop-filter:blur(10px);border-bottom:1px solid #1e293b;padding:12px 14px}
+.top-in{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.badge{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#10b981,#047857);display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(16,185,129,.35)}
+.badge svg{width:22px;height:22px}
+.hd{flex:1;min-width:0}
+.hd h1{margin:0;font-size:14.5px;font-weight:800;color:#fff;line-height:1.35}
+.hd .sub{font-size:11px;color:#6ee7b7;font-weight:700;margin-top:2px}
+.pill{background:#064e3b;border:1px solid #059669;color:#6ee7b7;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.prog{margin-top:10px;display:flex;align-items:center;gap:9px;max-width:780px;margin-inline:auto}
+.prog .bar{flex:1;height:9px;border-radius:999px;background:#1e293b;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#059669);transition:width .35s ease}
+.prog .c{font-size:11px;font-weight:900;color:#34d399}
+
+/* layout */
+.wrap{max-width:780px;margin:0 auto;padding:18px 12px 46px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:24px;overflow:hidden;box-shadow:0 20px 45px -28px rgba(0,0,0,.85);margin-bottom:18px}
+.card-h{background:linear-gradient(135deg,#0f292e,#0d3b36 45%,#065f46);color:#fff;padding:18px 20px}
+.card-h h2{margin:0;font-size:18.5px;font-weight:900;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.card-h h2 .en{font-size:13px;color:#6ee7b7;font-weight:800;background:rgba(255,255,255,.08);padding:2px 9px;border-radius:999px}
+.card-h p{margin:5px 0 0;font-size:12px;color:#a7f3d0;font-weight:700}
+.card-b{padding:16px}
+
+/* gate */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (min-width:560px){.grid2{grid-template-columns:repeat(3,1fr)}}
+.mk{border:1px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:11px 8px;text-align:center}
+.mk.hi{border-color:#a7f3d0;background:#ecfdf5}
+.mk .t{font-size:11px;font-weight:800;color:#475569;line-height:1.35}
+.mk.hi .t{color:#047857}
+.mk .v{font-size:17px;font-weight:900;margin-top:3px;color:#0f172a}
+.mk.hi .v{color:#047857}
+.field{margin-top:14px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:#334155;margin-bottom:6px}
+.field input{width:100%;border:2px solid #e2e8f0;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:800;color:#0f172a;background:#fff;transition:all .2s}
+.field input:focus{outline:0;border-color:#059669;box-shadow:0 0 0 4px #d1fae5}
+.field input.bad{border-color:#e11d48;background:#fff1f2}
+.start{width:100%;margin-top:16px;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 20px -8px rgba(5,150,105,.6);transition:transform .15s}
+.start:active{transform:scale(.98)}
+.start svg{width:18px;height:18px}
+.hint{font-size:11.5px;font-weight:700;color:#64748b;text-align:center;margin-top:10px}
+
+/* questions - English first, Arabic underneath */
+.q{padding:16px 14px;border-bottom:1px solid #f1f5f9}
+.q:last-child{border-bottom:0}
+.q-h{display:flex;gap:11px;align-items:flex-start;direction:ltr}
+.qn{width:34px;height:34px;border-radius:11px;background:#0f172a;color:#6ee7b7;font-size:12px;font-weight:900;display:grid;place-items:center;flex:none;box-shadow:0 4px 10px -4px rgba(15,23,42,.5)}
+.q-t{flex:1;min-width:0}
+.q-en{font-size:15px;font-weight:800;color:#0f172a;line-height:1.55;margin:0}
+.q-ar{font-size:13px;font-weight:700;color:#475569;line-height:1.75;margin:6px 0 0;direction:rtl;text-align:right;background:#f8fafc;border-right:3px solid #10b981;padding:6px 10px;border-radius:6px 0 0 6px}
+.q-mark{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-inline-start:6px}
+
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;direction:ltr}
+.tf button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;font-size:14.5px;font-weight:900;color:#1e293b;cursor:pointer;transition:all .18s}
+.tf button:hover{border-color:#94a3b8}
+.tf button .ar{font-size:12px;color:#64748b;font-weight:700}
+.tf button.t.on{border-color:#059669;background:#ecfdf5;color:#065f46;box-shadow:0 0 0 3px #d1fae5}
+.tf button.f.on{border-color:#e11d48;background:#fff1f2;color:#9f1239;box-shadow:0 0 0 3px #ffe4e6}
+
+.opts{display:grid;gap:9px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:12px;text-align:left;cursor:pointer;direction:ltr;transition:all .18s;width:100%}
+.opt:hover{border-color:#94a3b8;background:#f8fafc}
+.opt .k{width:26px;height:26px;border-radius:8px;background:#f1f5f9;color:#334155;font-size:12.5px;font-weight:900;display:grid;place-items:center;flex:none;text-transform:uppercase}
+.opt>span:not(.k){flex:1;min-width:0}
+.opt .oe{display:block;font-size:13.5px;font-weight:800;color:#1e293b}
+.opt .oa{display:block;font-size:12px;font-weight:700;color:#64748b;margin-top:3px;direction:rtl;text-align:right}
+.opt.on{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 3px #d1fae5}
+.opt.on .k{background:#059669;color:#fff}
+
+/* short answers */
+.essay-box{margin-top:12px;direction:rtl;text-align:right}
+.short-ta{width:100%;min-height:0;height:48px;border:2px solid #e2e8f0;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:800;color:#0f172a;background:#f8fafc;resize:none;transition:all .2s}
+.short-ta:focus{outline:0;border-color:#059669;background:#fff;box-shadow:0 0 0 4px #d1fae5}
+
+/* simulations */
+.sim{border:2px solid #e2e8f0;border-radius:18px;padding:14px;margin-bottom:14px;background:#f8fafc}
+.sim:last-child{margin-bottom:0}
+.sim-h{display:flex;gap:10px;align-items:flex-start;direction:ltr;margin-bottom:10px}
+.sim-tag{background:#0f172a;color:#6ee7b7;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:999px;white-space:nowrap;flex:none}
+.sim-t{flex:1;min-width:0}
+.sim-en{font-size:14px;font-weight:900;color:#0f172a;margin:0;line-height:1.45}
+.sim-ar{font-size:12.5px;font-weight:700;color:#475569;margin:4px 0 0;direction:rtl;text-align:right}
+.cir{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:10px 8px;margin-bottom:12px}
+.cir svg{display:block;width:100%;height:auto;max-width:340px;margin:0 auto}
+.wire{stroke:#cbd5e1;stroke-width:3;fill:none;stroke-linecap:round;transition:stroke .2s}
+.wire.on{stroke:#059669}
+.gate{fill:#fff;stroke:#334155;stroke-width:2.5}
+.gtx{font:900 13px "Segoe UI",Tahoma,sans-serif;fill:#334155;text-anchor:middle;direction:ltr}
+.lbl{font:900 12px "Segoe UI",Tahoma,sans-serif;fill:#334155;text-anchor:middle}
+.lamp{fill:#e2e8f0;stroke:#94a3b8;stroke-width:2.5;transition:all .2s}
+.lamp.on{fill:#34d399;stroke:#059669}
+.togs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;direction:ltr}
+.tog{border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 6px;font-size:13px;font-weight:900;color:#1e293b;cursor:pointer;transition:all .15s}
+.tog.on{border-color:#059669;background:#059669;color:#fff;box-shadow:0 6px 14px -6px rgba(5,150,105,.6)}
+.live{margin-top:10px;font-size:12px;font-weight:800;color:#334155;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:8px 11px;text-align:left;direction:ltr;line-height:1.7}
+.live .ar,.fbline .ar{display:block;direction:rtl;text-align:right;margin-top:3px}
+.live b{color:#1d4ed8}
+.tt{width:100%;border-collapse:collapse;margin-top:12px;direction:ltr;background:#fff;border-radius:12px;overflow:hidden}
+.tt th,.tt td{border:1px solid #e2e8f0;padding:7px 6px;text-align:center;font-size:13px;font-weight:900;color:#334155}
+.tt th{background:#0f172a;color:#a7f3d0;font-size:11.5px}
+.tt th:nth-child(1),.tt td:nth-child(1),.tt th:nth-child(2),.tt td:nth-child(2){width:16%}
+.tt tr.cur td{background:#fef3c7}
+.tt td.cell{padding:4px}
+.bit{border:2px solid #cbd5e1;background:#fff;border-radius:9px;min-width:34px;padding:5px 0;font-size:13px;font-weight:900;color:#334155;cursor:pointer;margin:0 2px;transition:all .15s}
+.bit.sel{border-color:#059669;background:#059669;color:#fff}
+.bit[disabled]{cursor:default;opacity:.95}
+.ropt[disabled]{cursor:default}
+.tt tr.ok td{background:#ecfdf5}
+.tt tr.bad td{background:#fff1f2}
+.tt tr.bad td.cell .bit.sel{background:#e11d48;border-color:#e11d48}
+.fbline{font-size:11.5px;font-weight:800;line-height:1.6;text-align:left;direction:ltr;padding:6px 10px;border-radius:10px;margin-top:6px}
+.fbline.ok{background:#d1fae5;color:#065f46}
+.fbline.no{background:#ffe4e6;color:#9f1239}
+.rule{margin-top:12px;border-top:1px dashed #cbd5e1;padding-top:12px}
+.rule p{margin:0 0 8px;font-size:12.5px;font-weight:900;color:#0f172a;direction:ltr;text-align:left}
+.rule p .ar{display:block;direction:rtl;text-align:right;font-size:12px;color:#475569;margin-top:3px}
+.ropt{display:block;width:100%;text-align:left;direction:ltr;background:#fff;border:2px solid #e2e8f0;border-radius:12px;padding:9px 11px;font-size:12.5px;font-weight:800;color:#1e293b;cursor:pointer;margin-bottom:7px;transition:all .15s}
+.ropt .ar{display:block;direction:rtl;text-align:right;font-size:11.5px;color:#64748b;margin-top:2px;font-weight:700}
+.ropt.on{border-color:#059669;background:#ecfdf5;box-shadow:0 0 0 3px #d1fae5}
+.sim-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.btn-check{flex:1;border:0;border-radius:14px;padding:13px;font-size:14.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;box-shadow:0 8px 20px -8px rgba(5,150,105,.6)}
+.sim-score{font-size:13.5px;font-weight:900;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.sim-note{font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:10px;padding:7px 10px;margin-top:9px;direction:rtl;text-align:right}
+
+/* form send status */
+.gfs{margin:12px 0 0;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:800;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;text-align:start}
+.gfs svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
+.gfs.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.gfs.bad{background:#fff1f2;color:#9f1239;border-color:#fecdd3}
+.gfs .sub{display:block;font-size:11px;font-weight:700;margin-top:3px}
+.gfs #gf-retry{margin-top:8px;border:0;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:900;color:#fff;background:#9f1239;cursor:pointer}
+
+/* submit */
+.submit{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:18px;text-align:center;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+.submit button{width:100%;border:0;border-radius:16px;padding:16px;font-size:16.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 20px -8px rgba(5,150,105,.6)}
+.submit button svg{width:18px;height:18px}
+.submit .n{display:block;font-size:11.5px;font-weight:700;color:#64748b;margin-top:9px}
+
+/* confirm modal */
+.cf{position:fixed;inset:0;background:rgba(15,23,42,.72);display:grid;place-items:center;z-index:90;padding:16px}
+.cf-box{background:#fff;border-radius:20px;padding:20px;max-width:410px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.cf-box h3{margin:0 0 8px;font-size:17.5px;color:#0f172a}
+.cf-lead,.cf-note{font-size:13px;color:#475569;margin:6px 0}
+.cf-box ul{padding-inline-start:18px;font-size:12.5px;color:#334155}
+.cf-act{display:flex;gap:8px;margin-top:15px}
+.cf-act button{flex:1;border:0;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
+#cf-go{background:#059669;color:#fff}
+#cf-back{background:#e2e8f0;color:#0f172a}
+
+/* result */
+#result{display:none}
+#result.on{display:block}
+.res-top{background:linear-gradient(135deg,#065f46,#0d3b36 55%,#0f292e);color:#fff;padding:24px 18px;text-align:center}
+.res-top .aw{width:58px;height:58px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;margin:0 auto 10px}
+.res-top .aw svg{width:30px;height:30px;color:#6ee7b7}
+.res-top h2{margin:0;font-size:21px;font-weight:900}
+.res-top p{margin:4px 0 0;font-size:12.5px;color:#a7f3d0;font-weight:700}
+.res-name{font-size:18px;font-weight:900;text-align:center;margin-top:14px}
+.res-sub{font-size:12.5px;font-weight:700;color:#64748b;text-align:center}
+.score{margin:14px auto 0;max-width:380px;border:2px solid #a7f3d0;border-radius:20px;padding:16px;text-align:center;background:#f0fdf4}
+.score .l{font-size:11px;font-weight:900;color:#047857;letter-spacing:1px}
+.score .big{font-size:42px;font-weight:900;color:#047857;line-height:1.1}
+.score .big small{font-size:16px;color:#64748b}
+.score .pc{font-size:12.5px;font-weight:800;color:#334155}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.parts div{background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:7px}
+.parts span{display:block;font-size:10.5px;color:#64748b;font-weight:800}
+.parts b{font-size:13.5px;font-weight:900;color:#0f172a;display:block}
+.retry-btn{display:inline-block;margin-top:16px;border:0;border-radius:14px;padding:12px 24px;background:#0f172a;color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+
+/* review */
+.rev{padding:16px}
+.rev h3{margin:0 0 4px;font-size:16.5px;font-weight:900}
+.rev .lead{font-size:12px;font-weight:700;color:#64748b;margin:0 0 12px}
+.wrong{border:1px solid #fecdd3;background:#fff5f6;border-radius:16px;padding:13px;margin-bottom:10px}
+.wrong.sim-rev{border-color:#bae6fd;background:#f0f9ff}
+.wrong.sim-rev .tag{background:#0369a1}
+.wrong .tag{display:inline-block;background:#9f1239;color:#fff;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.wrong .qq{font-size:13.5px;font-weight:800;color:#0f172a;margin:0;direction:ltr;text-align:left}
+.wrong .qa{font-size:12px;font-weight:700;color:#475569;margin:3px 0 0}
+.wrong .line{font-size:12px;font-weight:800;margin-top:8px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.wrong .line .lb{color:#64748b;flex:none}
+.wrong .mine{color:#9f1239;text-decoration:line-through}
+.wrong .ok{color:#047857}
+.wrong .why{font-size:12px;font-weight:700;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.7}
+.tt-mini{width:100%;border-collapse:collapse;margin-top:8px;direction:ltr;background:#fff;border-radius:10px;overflow:hidden;font-size:12px}
+.tt-mini th,.tt-mini td{border:1px solid #e2e8f0;padding:4px 6px;text-align:center;font-weight:800;color:#334155}
+.tt-mini th{background:#e2e8f0}
+.tt-mini td.miss{background:#ffe4e6;color:#9f1239}
+.tt-mini td.good{background:#d1fae5;color:#065f46}
+.perfect{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:14px;text-align:center;font-size:13.5px;font-weight:900;color:#047857}
+footer{text-align:center;font-size:11.5px;font-weight:700;color:#94a3b8;padding:6px 12px 24px}
+footer b{color:#34d399}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h4M7 13h7M7 17h5"/></svg>
+    </div>
+    <div class="hd">
+      <h1>Logic Circuits</h1>
+      <div class="sub">الأولى الثانوي • ICT Sec 1 • الدوائر المنطقية</div>
+    </div>
+    <div class="pill num" id="hdr-total">35 Marks</div>
+  </div>
+  <div class="prog">
+    <div class="bar"><i id="prog-bar"></i></div>
+    <div class="c num"><span id="prog-done">0</span> / <span id="prog-total">35</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="exam">
+  <section class="card" id="gate">
+    <div class="card-h">
+      <h2>بيانات الطالب <span class="en">Student Information</span></h2>
+      <p>مطلوبة لبدء الاختبار وإظهار درجتك في النهاية</p>
+    </div>
+    <div class="card-b">
+      <div class="grid2">
+        <div class="mk"><div class="t">صح وخطأ<br><span class="en" style="font-size:10px">True / False</span></div><div class="v num">5</div></div>
+        <div class="mk"><div class="t">اختيار من متعدد<br><span class="en" style="font-size:10px">Multiple Choice</span></div><div class="v num">5</div></div>
+        <div class="mk"><div class="t">اكتب المصطلح<br><span class="en" style="font-size:10px">Write the Term</span></div><div class="v num">5</div></div>
+        <div class="mk"><div class="t">أكمل<br><span class="en" style="font-size:10px">Complete</span></div><div class="v num">5</div></div>
+        <div class="mk hi" style="grid-column:span 2"><div class="t">محاكاة تفاعلية — OR و AND والجامع النصفي<br><span class="en" style="font-size:10px">Interactive Simulations</span></div><div class="v num">15</div></div>
+      </div>
+
+      <div class="field">
+        <label for="s-name">اسم الطالب بالكامل <span class="en" style="font-weight:700;color:#64748b">(Full Name)</span> *</label>
+        <input type="text" id="s-name" placeholder="اكتب اسمك بالكامل" autocomplete="name" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="s-num">رقم الطالب <span class="en" style="font-weight:700;color:#64748b">(Student Number)</span> *</label>
+        <input type="text" id="s-num" inputmode="numeric" placeholder="مثال: 1234" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="gate-msg" style="display:none;margin-top:10px;border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:800;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3"></div>
+
+      <button type="button" class="start" id="btn-start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 8-14 8z"/></svg>
+        ابدأ الاختبار <span class="en" style="font-size:12px;opacity:.9">Start</span>
+      </button>
+      <div class="hint">الاسم ورقم الطالب مطلوبين قبل بدء الأسئلة. الرقم لازم يكون من أرقام المستر.</div>
+    </div>
+  </section>
+
+  <div id="exam-body" hidden>
+    <div id="parts"></div>
+
+    <div class="submit">
+      <button type="button" id="btn-submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-8-8-4z"/></svg>
+        سلّم الاختبار
+      </button>
+      <span class="n">بعد التسليم تظهر درجتك فوراً مع مراجعة الأخطاء والإجابات النموذجية.</span>
+    </div>
+  </div>
+</main>
+
+<section class="wrap" id="result">
+  <div class="card">
+    <div class="res-top">
+      <div class="aw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div>
+      <h2>تم تسليم الاختبار</h2>
+      <p>أحسنت! دي نتيجتك في اختبار Logic Circuits</p>
+    </div>
+    <div class="card-b" style="text-align:center">
+      <div class="res-name" id="res-name">—</div>
+      <div class="res-sub num" id="res-num">رقم الطالب: —</div>
+
+      <div class="score">
+        <div class="l">TOTAL SCORE</div>
+        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">35</span></small></div>
+        <div class="pc">النسبة <span class="num" id="res-pct">0%</span></div>
+        <div class="parts">
+          <div><span>صح وخطأ</span><b class="num" id="res-tf">0 / 5</b></div>
+          <div><span>اختيار من متعدد</span><b class="num" id="res-mcq">0 / 5</b></div>
+          <div><span>اكتب المصطلح</span><b class="num" id="res-terms">0 / 5</b></div>
+          <div><span>أكمل</span><b class="num" id="res-fill">0 / 5</b></div>
+          <div><span>محاكاة OR</span><b class="num" id="res-or">0 / 5</b></div>
+          <div><span>محاكاة AND</span><b class="num" id="res-and">0 / 5</b></div>
+          <div style="grid-column:span 2"><span>محاكاة الجامع النصفي</span><b class="num" id="res-ha">0 / 5</b></div>
+        </div>
+      </div>
+
+      <div class="gfs" id="gfs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="gfs-tx">جارٍ إرسال الدرجة…</span>
+      </div>
+
+      <button type="button" class="retry-btn" id="btn-retry">🔄 إعادة الاختبار</button>
+    </div>
+
+    <div class="rev" id="review">
+      <h3>مراجعة الإجابات <span class="en" style="font-size:12px;color:#64748b">Review &amp; Model Answers</span></h3>
+      <p class="lead" id="rev-lead"></p>
+      <div id="rev-items"></div>
+    </div>
+  </div>
+</section>
+
+<footer>أ/ <b>أحمد مشحوت</b> &nbsp;•&nbsp; <b>الأولى الثانوي</b> &nbsp;•&nbsp; Logic Circuits</footer>
+
+<script>
+/* ===================== بيانات الاختبار ===================== */
+const MAX = 35;
+
+const TF = [
+  { id:'tf1', a:true,
+    en:'Logical operations are performed using combinations of the numbers 0 and 1.',
+    ar:'العمليات المنطقية تُنفَّذ باستخدام تركيبات من الرقمين 0 و 1.',
+    why:'ده تعريف العمليات المنطقية في الدرس: عمليات تُنفَّذ باستخدام تركيبات من الرقمين 0 و 1.' },
+  { id:'tf2', a:false,
+    en:'In computers, "0" is processed as true and "1" as false.',
+    ar:'في أجهزة الكمبيوتر تُعالَج القيمة "0" على أنها صحيحة (true) و"1" على أنها خاطئة (false).',
+    why:'العكس هو الصح: "1" تُعالَج على أنها true و"0" على أنها false.' },
+  { id:'tf3', a:true,
+    en:'A truth table shows all possible combinations of inputs and outputs for a logic circuit.',
+    ar:'جدول الحقيقة يوضّح كل التركيبات الممكنة للمدخلات والمخرجات في الدائرة المنطقية.',
+    why:'ده تعريف جدول الحقيقة نفسه في الدرس.' },
+  { id:'tf4', a:false,
+    en:'An OR gate outputs 1 only when all of its inputs are 1.',
+    ar:'بوابة OR يكون خرجها 1 فقط عندما تكون كل مدخلاتها 1.',
+    why:'دي صفة بوابة AND مش OR. بوابة OR خرجها 1 لو مدخل واحد على الأقل = 1.' },
+  { id:'tf5', a:true,
+    en:'A NOT circuit is also called an inverter circuit.',
+    ar:'دائرة NOT تُسمى أيضاً دائرة العاكس (inverter circuit).',
+    why:'من الدرس: NOT circuit (inverter circuit) ووظيفتها إن الخرج يبقى عكس المدخل.' }
+];
+
+const MCQ = [
+  { id:'mc1', a:1,
+    en:'Which gate outputs 1 only when all of its inputs are 1?',
+    ar:'أي بوابة يكون خرجها 1 فقط عندما تكون كل مدخلاتها 1؟',
+    opts:[
+      { en:'OR gate', ar:'بوابة OR' },
+      { en:'AND gate', ar:'بوابة AND' },
+      { en:'NOT circuit', ar:'دائرة NOT' },
+      { en:'Half adder', ar:'الجامع النصفي' }
+    ],
+    why:'تعريف بوابة AND: خرجها 1 فقط لما كل المدخلات تكون 1.' },
+  { id:'mc2', a:2,
+    en:'A circuit that outputs the opposite of its input is called:',
+    ar:'الدائرة التي يكون خرجها عكس مدخلها تُسمى:',
+    opts:[
+      { en:'AND gate', ar:'بوابة AND' },
+      { en:'OR gate', ar:'بوابة OR' },
+      { en:'NOT circuit (inverter)', ar:'دائرة NOT (العاكس)' },
+      { en:'Full adder', ar:'الجامع الكامل' }
+    ],
+    why:'دائرة NOT (inverter circuit) خرجها عكس المدخل: 0 يعطي 1، و1 يعطي 0.' },
+  { id:'mc3', a:2,
+    en:'How many rows are there in the truth table of a logic gate with two inputs A and B?',
+    ar:'كم عدد صفوف جدول الحقيقة لبوابة منطقية لها مدخلان A و B؟',
+    opts:[
+      { en:'2 rows', ar:'صفّان' },
+      { en:'3 rows', ar:'3 صفوف' },
+      { en:'4 rows', ar:'4 صفوف' },
+      { en:'8 rows', ar:'8 صفوف' }
+    ],
+    why:'كل مدخل بياخد قيمتين (0 و 1)، فعدد التركيبات = 2 × 2 = 4 صفوف.' },
+  { id:'mc4', a:1,
+    en:'The half adder circuit is composed of:',
+    ar:'دائرة الجامع النصفي تتكون من:',
+    opts:[
+      { en:'AND gates only', ar:'بوابات AND فقط' },
+      { en:'AND, OR and NOT gates', ar:'بوابات AND و OR و NOT' },
+      { en:'OR and NOT gates only', ar:'بوابات OR و NOT فقط' },
+      { en:'NOT gates only', ar:'بوابات NOT فقط' }
+    ],
+    why:'من الدرس: دائرة الجامع النصفي تتكون من بوابات AND و OR و NOT.' },
+  { id:'mc5', a:1,
+    en:'A full adder circuit is different from a half adder because it:',
+    ar:'دائرة الجامع الكامل تختلف عن الجامع النصفي في أنها:',
+    opts:[
+      { en:'adds multi-digit numbers directly', ar:'بتجمع أرقام متعددة الخانات مباشرة' },
+      { en:'considers the carry from the lower bit and the carry to the higher bit', ar:'بتراعي الحمل القادم من الخانة الأقل والحمل الخارج للخانة الأعلى' },
+      { en:'uses OR gates only', ar:'بتستخدم بوابات OR فقط' },
+      { en:'does not need a truth table', ar:'مش محتاجة جدول حقيقة' }
+    ],
+    why:'من الدرس: الجامع الكامل بيهتم بالحمل القادم من الخانة الأقل والحمل الخارج للخانة الأعلى.' }
+];
+
+const TERMS = [
+  { id:'tm1',
+    en:'Operations that are performed using combinations of the numbers 0 and 1.',
+    ar:'عمليات تُنفَّذ باستخدام تركيبات من الرقمين 0 و 1.',
+    keywords:['logicoperation','logicaloperation','العملياتالمنطقية','عمليةمنطقية','عملياتمنطقية'],
+    model:'Logic operations — العمليات المنطقية.' },
+  { id:'tm2',
+    en:'A circuit designed to perform logical operations.',
+    ar:'دائرة مصممة لتنفيذ العمليات المنطقية.',
+    keywords:['logiccircuit','دائرةمنطقية'],
+    model:'Logic circuit — الدائرة المنطقية.' },
+  { id:'tm3',
+    en:'A table that shows all possible combinations of inputs and outputs for a logic circuit.',
+    ar:'جدول يوضّح كل التركيبات الممكنة للمدخلات والمخرجات في الدائرة المنطقية.',
+    keywords:['truthtable','جدولالحقيقة'],
+    model:'Truth table — جدول الحقيقة.' },
+  { id:'tm4',
+    en:'A circuit that outputs 1 only when all of its inputs are 1.',
+    ar:'دائرة يكون خرجها 1 فقط عندما تكون كل مدخلاتها 1.',
+    keywords:['andgate','بوابةand','and'],
+    model:'AND gate — بوابة AND (دائرة الوصل المنطقي).' },
+  { id:'tm5',
+    en:'A circuit that outputs the opposite of its input.',
+    ar:'دائرة يكون خرجها عكس مدخلها.',
+    keywords:['not','inverter','عاكس','النفي','دائرةnot'],
+    model:'NOT circuit (inverter) — دائرة NOT / العاكس.' }
+];
+
+const FILL = [
+  { id:'fl1',
+    en:'Logic operations are performed using combinations of the numbers ____ .',
+    ar:'العمليات المنطقية تُنفَّذ باستخدام تركيبات من الرقمين ____ .',
+    keywords:['0and1','01','0و1','صفر','zeroandone'],
+    model:'0 and 1 — الصفر والواحد.' },
+  { id:'fl2',
+    en:'In computers, "1" is processed as ____ .',
+    ar:'في أجهزة الكمبيوتر تُعالَج القيمة "1" على أنها ____ .',
+    keywords:['true','صح','صحيحة'],
+    model:'true — صحيحة.' },
+  { id:'fl3',
+    en:'A ____ is a circuit designed to perform logical operations.',
+    ar:'الـ ____ هي دائرة مصممة لتنفيذ العمليات المنطقية.',
+    keywords:['logiccircuit','دائرةمنطقية'],
+    model:'logic circuit — الدائرة المنطقية.' },
+  { id:'fl4',
+    en:'An AND gate outputs 1 only when ____ of its inputs are 1.',
+    ar:'بوابة AND يكون خرجها 1 فقط عندما تكون ____ مدخلاتها 1.',
+    keywords:['all','كل','جميع'],
+    model:'all — كل.' },
+  { id:'fl5',
+    en:'The half adder circuit is composed of AND, OR and ____ gates.',
+    ar:'دائرة الجامع النصفي تتكون من بوابات AND و OR و ____ .',
+    keywords:['not','النفي','عكس'],
+    model:'NOT — بوابة النفي.' }
+];
+
+/* ===================== المحاكاة ===================== */
+const SIM_ORDER = ['or','and','ha'];
+const SIMS = {
+  or: {
+    key:'or', tag:'محاكاة 1', name:'OR gate', num:'1',
+    en:'OR gate: flip A and B, watch the lamp, then complete the truth table.',
+    ar:'بوابة OR: حرّك المدخلات A و B وشوف اللمبة، وبعدها كمّل جدول الحقيقة.',
+    cols:['A','B','X'],
+    rows:[[0,0],[0,1],[1,0],[1,1]],
+    out:[[0],[1],[1],[1]],
+    rule:{
+      en:'The OR gate outputs 1 when:',
+      ar:'بوابة OR يكون خرجها 1 عندما:',
+      opts:[
+        { en:'both inputs are 1', ar:'المدخلان الاتنين = 1' },
+        { en:'at least one input is 1', ar:'مدخل واحد على الأقل = 1' },
+        { en:'both inputs are 0', ar:'المدخلان الاتنين = 0' }
+      ],
+      a:1,
+      model:'at least one input is 1 — مدخل واحد على الأقل = 1.'
+    }
+  },
+  and: {
+    key:'and', tag:'محاكاة 2', name:'AND gate', num:'2',
+    en:'AND gate: flip A and B, watch the lamp, then complete the truth table.',
+    ar:'بوابة AND: حرّك المدخلات A و B وشوف اللمبة، وبعدها كمّل جدول الحقيقة.',
+    cols:['A','B','X'],
+    rows:[[0,0],[0,1],[1,0],[1,1]],
+    out:[[0],[0],[0],[1]],
+    rule:{
+      en:'The AND gate outputs 1 when:',
+      ar:'بوابة AND يكون خرجها 1 عندما:',
+      opts:[
+        { en:'all inputs are 1', ar:'كل المدخلات = 1' },
+        { en:'at least one input is 1', ar:'مدخل واحد على الأقل = 1' },
+        { en:'all inputs are 0', ar:'كل المدخلات = 0' }
+      ],
+      a:0,
+      model:'all inputs are 1 — كل المدخلات = 1.'
+    }
+  },
+  ha: {
+    key:'ha', tag:'محاكاة 3', name:'Half adder', num:'3',
+    en:'Half adder: flip A and B and watch Sum and Carry, then complete the truth table.',
+    ar:'الجامع النصفي: حرّك A و B وشوف المجموع (S) والحمل (C)، وبعدها كمّل جدول الحقيقة.',
+    cols:['A','B','C','S'],
+    rows:[[0,0],[0,1],[1,0],[1,1]],
+    out:[[0,0],[0,1],[0,1],[1,0]],
+    rule:{
+      en:'In the half adder circuit:',
+      ar:'في دائرة الجامع النصفي:',
+      opts:[
+        { en:'Carry = 1 only when A and B are both 1, and Sum = 1 when exactly one input is 1', ar:'الحمل = 1 فقط لما A و B الاتنين 1، والمجموع = 1 لما مدخل واحد بس يكون 1' },
+        { en:'Sum = 1 only when A and B are both 1', ar:'المجموع = 1 فقط لما A و B الاتنين 1' },
+        { en:'Carry = 1 when at least one input is 1', ar:'الحمل = 1 لما مدخل واحد على الأقل يكون 1' }
+      ],
+      a:0,
+      model:'Carry = 1 only when A and B are both 1 (AND)، وSum = 1 لما مدخل واحد بس يكون 1.'
+    }
+  }
+};
+SIM_ORDER.forEach(function(k){
+  const s = SIMS[k];
+  s.ans = s.rows.map(function(){ return s.out[0].length === 1 ? null : [null,null]; });
+  s.ruleAns = null;
+  s.checked = false;
+  s.marks = 0;
+  s.fb = {};
+  s.in = [0,0];
+});
+/* ===================== أدوات ===================== */
+const $ = function(id){ return document.getElementById(id); };
+const esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+const norm = function(s){
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[\s\u00a0.,،;:!?()\[\]\-_\/\\'"]+/g,'');
+};
+
+const state = { started:false, submitted:false, name:'', num:'', tf:{}, mcq:{}, short:{} };
+
+/* ===================== بوابة الطالب ===================== */
+const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+function digitsOnly(s){
+  return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);})
+    .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);})
+    .replace(/\s+/g,'');
+}
+async function checkNumber(num){
+  try{
+    const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:'no-store'});
+    const data = await res.json();
+    if(res.ok && data && data.ok === true && typeof data.found === 'boolean') return {ok:true, found:data.found};
+    if(data && data.ok === false && data.error === 'rate_limited') return {ok:false, rate:true};
+    return {ok:false};
+  }catch(e){ return {ok:false}; }
+}
+const MSG_NEED = 'اكتب اسمك ورقم الطالب الأول للدخول للامتحان.<span class="en" style="display:block;font-size:11px;opacity:.85">Please enter your name and student number first.</span>';
+const MSG_NOT_FOUND = 'الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد.<span class="en" style="display:block;font-size:11px;opacity:.85">This number is not on the teacher\u2019s list. Check it, or ask Mr Ahmed.</span>';
+const MSG_TRY = 'مش عارفين نتأكد من رقمك دلوقتي. اضغط «ابدأ الاختبار» تاني بعد لحظة.<span class="en" style="display:block;font-size:11px;opacity:.85">We could not confirm your number just now. Please try again in a moment.</span>';
+function gateShow(html, tone){
+  const b = $('gate-msg'); if(!b) return;
+  b.style.display = 'block';
+  b.style.background = (tone === 'bad') ? '#fff1f2' : '#fffbeb';
+  b.style.color = (tone === 'bad') ? '#9f1239' : '#92400e';
+  b.style.border = '1px solid ' + ((tone === 'bad') ? '#fecdd3' : '#fde68a');
+  b.innerHTML = html;
+}
+function gateHide(){ const b = $('gate-msg'); if(b) b.style.display = 'none'; }
+
+async function startExam(){
+  const nameEl = $('s-name'), numEl = $('s-num');
+  const name = (nameEl && nameEl.value ? nameEl.value : '').trim().replace(/\s+/g, ' ');
+  const num = digitsOnly(numEl && numEl.value ? numEl.value : '');
+  nameEl.classList.remove('bad'); numEl.classList.remove('bad'); gateHide();
+  if(name.length < 3 || !/^\d{2,8}$/.test(num)){
+    if(name.length < 3) nameEl.classList.add('bad'); else numEl.classList.add('bad');
+    gateShow(MSG_NEED, 'bad');
+    (name.length < 3 ? nameEl : numEl).focus();
+    return;
+  }
+  const btn = $('btn-start');
+  if(btn.disabled) return;
+  const btnHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span>بيتحقق من رقمك…</span>';
+  let res = await checkNumber(num);
+  if(!res.ok) res = await checkNumber(num);
+  btn.disabled = false; btn.innerHTML = btnHTML;
+  if(!res.ok){ gateShow(MSG_TRY, 'warn'); return; }
+  if(!res.found){ numEl.classList.add('bad'); gateShow(MSG_NOT_FOUND, 'bad'); numEl.focus(); return; }
+  state.name = name; state.num = num; state.started = true;
+  $('gate').hidden = true; $('exam-body').hidden = false;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ===================== رسم الدوائر ===================== */
+function circuitSvg(s){
+  if(s.key === 'ha'){
+    return '<svg viewBox="0 0 300 150" role="img" aria-label="Half adder circuit">'+
+      '<text class="lbl" x="6" y="49" text-anchor="start">A</text>'+
+      '<text class="lbl" x="6" y="109" text-anchor="start">B</text>'+
+      '<line class="wire" id="ha-a" x1="20" y1="45" x2="70" y2="45"/>'+
+      '<line class="wire" id="ha-b" x1="20" y1="105" x2="70" y2="105"/>'+
+      '<rect class="gate" x="70" y="15" width="180" height="120" rx="16"/>'+
+      '<path class="gate" d="M84,31 H98 A14,14 0 0 1 98,59 H84 Z"/>'+
+      '<text class="gtx" x="118" y="50" style="text-anchor:start;font-size:11px">AND</text>'+
+      '<path class="gate" d="M84,91 Q92,105 84,119 Q106,119 114,105 Q106,91 84,91 Z"/>'+
+      '<text class="gtx" x="118" y="109" style="text-anchor:start;font-size:10px">OR + NOT</text>'+
+      '<line class="wire" id="ha-c" x1="250" y1="45" x2="272" y2="45"/>'+
+      '<line class="wire" id="ha-s" x1="250" y1="105" x2="272" y2="105"/>'+
+      '<circle class="lamp" id="ha-lampc" cx="284" cy="45" r="12"/>'+
+      '<circle class="lamp" id="ha-lamps" cx="284" cy="105" r="12"/>'+
+      '<text class="lbl" x="284" y="49" style="font-size:11px">C</text>'+
+      '<text class="lbl" x="284" y="109" style="font-size:11px">S</text>'+
+      '<text class="lbl" x="284" y="70" style="font-size:9px;fill:#64748b">Carry</text>'+
+      '<text class="lbl" x="284" y="130" style="font-size:9px;fill:#64748b">Sum</text>'+
+    '</svg>';
+  }
+  const gatePath = (s.key === 'and')
+    ? '<path class="gate" d="M104,10 H132 A45,45 0 0 1 132,100 H104 Z"/>'
+    : '<path class="gate" d="M104,10 Q124,55 104,100 Q152,100 178,55 Q152,10 104,10 Z"/>';
+  const gtx = (s.key === 'and') ? 'AND' : 'OR';
+  return '<svg viewBox="0 0 300 110" role="img" aria-label="' + gtx + ' gate">'+
+    '<text class="lbl" x="6" y="30" text-anchor="start">A</text>'+
+    '<text class="lbl" x="6" y="86" text-anchor="start">B</text>'+
+    '<line class="wire" id="'+s.key+'-a" x1="20" y1="34" x2="104" y2="34"/>'+
+    '<line class="wire" id="'+s.key+'-b" x1="20" y1="82" x2="104" y2="82"/>'+
+    gatePath+
+    '<text class="gtx" x="136" y="60">'+gtx+'</text>'+
+    '<line class="wire" id="'+s.key+'-x" x1="178" y1="55" x2="246" y2="55"/>'+
+    '<circle class="lamp" id="'+s.key+'-lamp" cx="262" cy="55" r="14"/>'+
+    '<text class="lbl" x="262" y="60" style="font-size:11px">X</text>'+
+  '</svg>';
+}
+function simOut(s, a, b){
+  if(s.key === 'or') return [a|b];
+  if(s.key === 'and') return [a&b];
+  return [a&b, a^b];
+}
+function togBtn(s, i){
+  const v = s.in[i];
+  const lab = (i === 0) ? 'A' : 'B';
+  return '<button type="button" class="tog'+(v?' on':'')+'" data-tog="'+s.key+'" data-i="'+i+'">'+lab+' = '+v+'</button>';
+}
+function rowWhy(s, i){
+  const r = s.rows[i], a = r[0], b = r[1];
+  if(s.key === 'or') return 'A=' + a + ', B=' + b + ' → X=' + (a|b);
+  if(s.key === 'and') return 'A=' + a + ', B=' + b + ' → X=' + (a&b);
+  return 'A=' + a + ', B=' + b + ' → C=' + (a&b) + ', S=' + (a^b);
+}
+function rowWhyAr(s, i){
+  const r = s.rows[i], a = r[0], b = r[1];
+  if(s.key === 'or'){
+    return (a|b) ? 'مدخل واحد على الأقل = 1، فبوابة OR تخرج 1' : 'المدخلين الاتنين = 0، فبوابة OR تخرج 0';
+  }
+  if(s.key === 'and'){
+    return (a&b) ? 'كل المدخلات = 1، فبوابة AND تخرج 1' : 'فيه مدخل = 0، فبوابة AND تخرج 0';
+  }
+  return 'الحمل C = ' + (a&b) + ' والمجموع S = ' + (a^b);
+}
+function ttHtml(s){
+  const multi = s.out[0].length > 1;
+  let h = '<table class="tt" id="tt-'+s.key+'"><thead><tr>';
+  s.cols.forEach(function(c){ h += '<th>'+c+'</th>'; });
+  h += '</tr></thead><tbody>';
+  s.rows.forEach(function(r, i){
+    const cls = s.rowOk ? (s.rowOk[i] ? ' class="ok"' : ' class="bad"') : '';
+    h += '<tr id="row-'+s.key+'-'+i+'"'+cls+'>';
+    r.forEach(function(v){ h += '<td class="num">'+v+'</td>'; });
+    s.out[i].forEach(function(_, j){
+      const val = multi ? s.ans[i][j] : s.ans[i];
+      h += '<td class="cell">'+
+        '<button type="button" class="bit'+(val===0?' sel':'')+'" data-bit="'+s.key+'" data-row="'+i+'" data-col="'+j+'" data-v="0"'+(s.checked?' disabled':'')+'>0</button>'+
+        '<button type="button" class="bit'+(val===1?' sel':'')+'" data-bit="'+s.key+'" data-row="'+i+'" data-col="'+j+'" data-v="1"'+(s.checked?' disabled':'')+'>1</button>'+
+      '</td>';
+    });
+    h += '</tr>';
+    if(s.fb[i]) h += '<tr><td colspan="'+s.cols.length+'" style="border:0;padding:0 0 9px"><div class="fbline '+s.fb[i].cls+'">'+s.fb[i].t+'</div></td></tr>';
+  });
+  h += '</tbody></table>';
+  return h;
+}
+function ruleHtml(s){
+  return '<div class="rule"><p>'+esc(s.rule.en)+'<span class="ar">'+esc(s.rule.ar)+'</span></p>'+
+    s.rule.opts.map(function(o, j){
+      return '<button type="button" class="ropt'+(s.ruleAns===j?' on':'')+'" data-rule="'+s.key+'" data-opt="'+j+'"'+(s.checked?' disabled':'')+'>'+esc(o.en)+'<span class="ar">'+esc(o.ar)+'</span></button>';
+    }).join('')+'</div>';
+}
+function simHtml(s){
+  return '<div class="sim" id="sim-'+s.key+'">'+
+    '<div class="sim-h"><span class="sim-tag">'+esc(s.tag)+'</span><div class="sim-t">'+
+      '<p class="sim-en">'+esc(s.en)+'</p><p class="sim-ar">'+esc(s.ar)+'</p></div></div>'+
+    '<div class="cir">'+circuitSvg(s)+'<div class="togs">'+togBtn(s,0)+togBtn(s,1)+'</div><div class="live" id="live-'+s.key+'"></div></div>'+
+    ttHtml(s)+ruleHtml(s)+
+    '<div class="sim-row"><button type="button" class="btn-check" data-check="'+s.key+'">تحقق / Check</button>'+
+      '<span class="sim-score num" id="score-'+s.key+'">'+s.marks+' / 5</span></div>'+
+    (s.checked ? '<div class="sim-note">الدرجة اتسجلت في أول تحقق. أي تعديل بعد كده للتدريب بس.</div>' : '')+
+  '</div>';
+}
+function simLive(k){
+  const s = SIMS[k];
+  const a = s.in[0], b = s.in[1];
+  const out = simOut(s, a, b);
+  const setOn = function(id, on){ const el = $(id); if(el) el.classList.toggle('on', !!on); };
+  if(s.key === 'ha'){
+    setOn('ha-a', a); setOn('ha-b', b);
+    setOn('ha-c', out[0]); setOn('ha-s', out[1]);
+    setOn('ha-lampc', out[0]); setOn('ha-lamps', out[1]);
+    const lv = $('live-ha');
+    if(lv) lv.innerHTML = '<b>A='+a+', B='+b+' → '+a+' + '+b+' = '+(a+b)+' → C='+out[0]+', S='+out[1]+'</b>'+
+      '<span class="ar">'+(out[0] ? 'الحمل = 1 لأن المدخلين الاتنين 1.' : 'الحمل = 0 لأن مش المدخلين الاتنين 1.')+' المجموع = '+out[1]+'.</span>'+
+      '<span class="en" style="display:block;font-size:11px;color:#475569">Carry is 1 only when both inputs are 1. Sum is 1 when exactly one input is 1.</span>';
+  } else {
+    setOn(k+'-a', a); setOn(k+'-b', b);
+    setOn(k+'-x', out[0]); setOn(k+'-lamp', out[0]);
+    const lv = $('live-'+k);
+    const reason = (s.key === 'or')
+      ? ((out[0]) ? 'مدخل واحد على الأقل = 1' : 'المدخلين الاتنين = 0')
+      : ((out[0]) ? 'كل المدخلات = 1' : 'فيه مدخل = 0');
+    const en = (s.key === 'or')
+      ? ((out[0]) ? 'at least one input is 1' : 'both inputs are 0')
+      : ((out[0]) ? 'all inputs are 1' : 'one input is 0');
+    if(lv) lv.innerHTML = '<b>A='+a+', B='+b+' → X='+out[0]+'</b>'+
+      '<span class="ar">'+reason+'، فالخرج = '+out[0]+'.</span>'+
+      '<span class="en" style="display:block;font-size:11px;color:#475569">'+en+' → X = '+out[0]+'</span>';
+  }
+  const tr = $('row-'+k+'-'+s.rows.findIndex(function(r){ return r[0]===a && r[1]===b; }));
+  for(let i=0;i<s.rows.length;i++){ const row = $('row-'+k+'-'+i); if(row && !s.checked) row.classList.remove('cur'); }
+  if(tr && !s.checked) tr.classList.add('cur');
+}
+/* ===================== رسم الأسئلة ===================== */
+function shortScore(q){
+  const ans = norm(state.short[q.id] || '');
+  if(!ans) return 0;
+  return q.keywords.some(function(k){ return ans.indexOf(norm(k)) >= 0; }) ? 1 : 0;
+}
+function shortHtml(q, i, pre, kind){
+  const val = esc(state.short[q.id] || '');
+  return '<div class="q" id="w-'+q.id+'">'+
+    '<div class="q-h"><span class="qn num">'+pre+(i+1)+'</span><div class="q-t">'+
+      '<p class="q-en en">'+esc(q.en)+' <span class="q-mark num">1 Mark</span></p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
+      '<div class="essay-box"><input type="text" class="short-ta" data-short="'+q.id+'" value="'+val+'" placeholder="'+(kind==='term'?'اكتب المصطلح هنا...':'اكتب الكلمة الناقصة...')+'" autocomplete="off" spellcheck="false"></div>'+
+    '</div></div></div>';
+}
+function tfHtml(q, i){
+  const v = state.tf[q.id];
+  return '<div class="q" id="w-'+q.id+'">'+
+    '<div class="q-h"><span class="qn num">'+(i+1)+'</span><div class="q-t">'+
+      '<p class="q-en en">'+esc(q.en)+'</p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
+      '<div class="tf">'+
+        '<button type="button" class="t'+(v===true?' on':'')+'" data-tf="'+q.id+'" data-val="1">✔ <span>True</span><span class="ar">صح</span></button>'+
+        '<button type="button" class="f'+(v===false?' on':'')+'" data-tf="'+q.id+'" data-val="0">✘ <span>False</span><span class="ar">خطأ</span></button>'+
+      '</div>'+
+    '</div></div></div>';
+}
+function mcqHtml(q, i){
+  const v = state.mcq[q.id];
+  const letters = ['a','b','c','d'];
+  return '<div class="q" id="w-'+q.id+'">'+
+    '<div class="q-h"><span class="qn num">'+(i+1)+'</span><div class="q-t">'+
+      '<p class="q-en en">'+esc(q.en)+'</p>'+
+      '<p class="q-ar">'+esc(q.ar)+'</p>'+
+      '<div class="opts">'+ q.opts.map(function(o,j){
+        return '<button type="button" class="opt'+(v===j?' on':'')+'" data-mcq="'+q.id+'" data-opt="'+j+'">'+
+          '<span class="k">'+letters[j]+'</span><span><span class="oe">'+esc(o.en)+'</span><span class="oa">'+esc(o.ar)+'</span></span>'+
+        '</button>';
+      }).join('') +'</div>'+
+    '</div></div></div>';
+}
+function refreshQ(id){
+  const t = TF.find(function(x){ return x.id===id; });
+  if(t){ const el = $('w-'+id); if(el) el.outerHTML = tfHtml(t, TF.indexOf(t)); return; }
+  const m = MCQ.find(function(x){ return x.id===id; });
+  if(m){ const el = $('w-'+id); if(el) el.outerHTML = mcqHtml(m, MCQ.indexOf(m)); }
+}
+function sectionHtml(title, en, body, extra){
+  return '<section class="card"><div class="card-h"><h2>'+title+' <span class="en">'+en+'</span></h2>'+
+    (extra? '<p>'+extra+'</p>':'') +'</div><div class="card-b">'+body+'</div></section>';
+}
+function simsIntro(){
+  return '<div class="live" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46;margin-bottom:14px">'+
+    '<b>طريقة الشغل:</b> حرّك المدخلات A و B وشوف اللمبة والجدول بيتغيروا، وبعدها املا خانات الخرج في جدول الحقيقة، واختار القاعدة، واضغط «تحقق».<br>'+
+    '<span class="en" style="font-size:11px;color:#047857">Flip A and B and watch the circuit and the table react. Then fill the output cells, choose the rule, and press Check.</span></div>';
+}
+
+function renderExam(){
+  $('parts').innerHTML =
+    sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), '5 Marks • اختر صح (True) أو خطأ (False)') +
+    sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), '5 Marks • اختر الإجابة الأدق') +
+    sectionHtml('اكتب المصطلح','Write the Term', TERMS.map(function(q,i){ return shortHtml(q,i,'T','term'); }).join(''), '5 Marks • اكتب المصطلح العلمي (عربي أو إنجليزي)') +
+    sectionHtml('أكمل','Complete', FILL.map(function(q,i){ return shortHtml(q,i,'C','fill'); }).join(''), '5 Marks • أكمل الكلمة الناقصة') +
+    sectionHtml('المحاكاة التفاعلية','Interactive Simulations', simsIntro() + SIM_ORDER.map(function(k){ return simHtml(SIMS[k]); }).join(''), '<span class="num">15</span> Marks • كل محاكاة <span class="num">5</span> درجات: <span class="num">4</span> لجدول الحقيقة + <span class="num">1</span> للقاعدة');
+  SIM_ORDER.forEach(simLive);
+  updateProgress();
+}
+
+function simMarksTotal(){
+  return SIM_ORDER.reduce(function(n,k){ return n + SIMS[k].marks; }, 0);
+}
+function updateProgress(){
+  let done = 0;
+  const total = MAX;
+  TF.forEach(function(q){ if(state.tf[q.id]!==undefined) done++; });
+  MCQ.forEach(function(q){ if(state.mcq[q.id]!==undefined) done++; });
+  TERMS.forEach(function(q){ if((state.short[q.id]||'').trim()) done++; });
+  FILL.forEach(function(q){ if((state.short[q.id]||'').trim()) done++; });
+  done += simMarksTotal();
+  $('prog-done').textContent = done;
+  $('prog-total').textContent = total;
+  $('prog-bar').style.width = Math.round(done/total*100)+'%';
+}
+
+/* ===================== المحاكاة: تفاعل وتحقق ===================== */
+function rerenderSim(k){
+  const el = $('sim-'+k);
+  if(!el) return;
+  el.outerHTML = simHtml(SIMS[k]);
+  simLive(k);
+}
+function alertBox(title, msg){
+  hideConfirm();
+  const d = document.createElement('div'); d.className='cf'; d.id='cf';
+  d.innerHTML='<div class="cf-box"><h3>'+esc(title)+'</h3><p class="cf-note">'+esc(msg)+'</p><div class="cf-act"><button type="button" id="cf-back">رجوع</button></div></div>';
+  document.body.appendChild(d);
+}
+function checkSim(k){
+  const s = SIMS[k];
+  const multi = s.out[0].length > 1;
+  const filled = s.rows.every(function(_, i){ return multi ? (s.ans[i][0]!==null && s.ans[i][1]!==null) : s.ans[i]!==null; });
+  if(!filled){ alertBox('الجدول لسه ناقص','كمّل كل خانات الخرج في جدول الحقيقة الأول، وبعدها اضغط تحقق.'); return; }
+  if(s.ruleAns===null){ alertBox('اختار القاعدة','اختار إجابة السؤال اللي تحت الجدول (قاعدة عمل البوابة).'); return; }
+  let rows = 0;
+  s.rowOk = s.rows.map(function(_, i){
+    const want = s.out[i];
+    const got = multi ? s.ans[i] : [s.ans[i]];
+    const ok = want.every(function(w, j){ return got[j] === w; });
+    if(ok) rows++;
+    s.fb[i] = ok ? {cls:'ok', t:'✔ ' + rowWhy(s, i) + '<span class="ar">' + rowWhyAr(s, i) + '</span>'} : {cls:'no', t:'✘ ' + rowWhy(s, i) + '<span class="ar">' + rowWhyAr(s, i) + '</span>'};
+    return ok;
+  });
+  const ruleOk = (s.ruleAns === s.rule.a);
+  if(!s.checked){ s.checked = true; s.marks = rows + (ruleOk ? 1 : 0); }
+  s.fbRule = ruleOk ? {cls:'ok', t:'✔ القاعدة صح — ' + s.rule.model} : {cls:'no', t:'✘ القاعدة غلط — ' + s.rule.model};
+  rerenderSim(k);
+  const sc = $('score-'+k);
+  if(sc) sc.textContent = s.marks + ' / 5';
+  updateProgress();
+}
+
+/* ===================== التسليم ===================== */
+function submitExam(){
+  if(!state.started) return;
+  const miss = TF.filter(function(q){ return state.tf[q.id]===undefined; })
+    .concat(MCQ.filter(function(q){ return state.mcq[q.id]===undefined; }))
+    .concat(TERMS.filter(function(q){ return !(state.short[q.id]||'').trim(); }))
+    .concat(FILL.filter(function(q){ return !(state.short[q.id]||'').trim(); }));
+  if(miss.length){
+    const el = $('w-'+miss[0].id); if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    alertBox('فيه سؤال لسه ما اتجاوبش', 'جاوب على كل أسئلة صح/خطأ والاختيار من متعدد والمصطلحات وأكمل قبل التسليم.');
+    return;
+  }
+  const unchecked = SIM_ORDER.filter(function(k){ return !SIMS[k].checked; });
+  if(unchecked.length){ showConfirm(unchecked); return; }
+  finishExam();
+}
+function showConfirm(unchecked){
+  hideConfirm();
+  const d = document.createElement('div'); d.className='cf'; d.id='cf';
+  const names = unchecked.map(function(k){ return SIMS[k].name; }).join(' • ');
+  d.innerHTML='<div class="cf-box"><h3>قبل ما تسلّم</h3><p class="cf-lead">المحاكاة دي لسه ما اتحققتش:</p><ul><li><b>'+esc(names)+'</b></li></ul>'+
+    '<p class="cf-note">لو سلّمت كده، درجة المحاكاة اللي ما اتحققتش تبقى صفر.</p>'+
+    '<div class="cf-act"><button type="button" id="cf-go">سلّم على أي حال</button><button type="button" id="cf-back">رجوع أكمل</button></div></div>';
+  document.body.appendChild(d);
+}
+function hideConfirm(){ const el = $('cf'); if(el) el.remove(); }
+
+function finishExam(){
+  state.submitted = true;
+  const tf = TF.filter(function(q){ return state.tf[q.id]===q.a; }).length;
+  const mcq = MCQ.filter(function(q){ return state.mcq[q.id]===q.a; }).length;
+  const terms = TERMS.filter(shortScore).length;
+  const fill = FILL.filter(shortScore).length;
+  const orM = SIMS.or.marks, andM = SIMS.and.marks, haM = SIMS.ha.marks;
+  const total = tf + mcq + terms + fill + orM + andM + haM;
+  const pct = Math.round(total / MAX * 100);
+  $('res-name').textContent = state.name;
+  $('res-num').textContent = 'رقم الطالب: ' + state.num;
+  $('res-score').textContent = total;
+  $('res-max').textContent = MAX;
+  $('res-pct').textContent = pct + '%';
+  $('res-tf').textContent = tf + ' / 5';
+  $('res-mcq').textContent = mcq + ' / 5';
+  $('res-terms').textContent = terms + ' / 5';
+  $('res-fill').textContent = fill + ' / 5';
+  $('res-or').textContent = orM + ' / 5';
+  $('res-and').textContent = andM + ' / 5';
+  $('res-ha').textContent = haM + ' / 5';
+  renderReview();
+  $('exam').hidden = true; $('result').classList.add('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+  const scoreText = total + ' / ' + MAX + ' (' + pct + '%) - TF: ' + tf + '/5 | MCQ: ' + mcq + '/5 | Terms: ' + terms +
+    '/5 | Fill: ' + fill + '/5 | OR: ' + orM + '/5 | AND: ' + andM + '/5 | HalfAdder: ' + haM + '/5';
+  sendScore(scoreText);
+}
+
+/* ===================== نموذج جوجل ===================== */
+const FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSd8xQ5NJH4TyCkvWqHH2ny_ZsGaRlq-X4uwWgpoV1ZaZNNmpQ/formResponse",
+  name:  "entry.1956041365",
+  num:   "entry.1924233045",
+  score: "entry.981915207"
+};
+let gfAttempt = 0, gfLastScore = '';
+function setGF(kind, html){
+  const b = $('gfs'); if(!b) return;
+  b.className = 'gfs' + (kind==='ok' ? ' ok' : kind==='bad' ? ' bad' : '');
+  const ic = b.querySelector('svg');
+  if(ic) ic.style.display = (kind==='wait') ? '' : 'none';
+  $('gfs-tx').innerHTML = html;
+}
+function sendScore(scoreText){
+  if(!FORM.action){ setGF('bad', 'لم يتم ربط نموذج Google بعد.'); return; }
+  gfLastScore = scoreText;
+  const attempt = ++gfAttempt;
+  const body = new URLSearchParams();
+  body.set(FORM.name, state.name);
+  body.set(FORM.num, state.num);
+  body.set(FORM.score, scoreText);
+  body.set('pageHistory', '0');
+  setGF('wait', 'جارٍ إرسال الدرجة…');
+  fetch(FORM.action, {method:'POST', mode:'no-cors', cache:'no-store',
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body.toString()})
+    .then(function(){
+      if(attempt !== gfAttempt) return;
+      setGF('ok', 'تم التسجيل ✓<span class="sub">درجتك وصلت للمدرس. لو حبيت تتأكد، خد صورة من الشاشة دي.</span>');
+    })
+    .catch(function(){
+      if(attempt !== gfAttempt) return;
+      setGF('bad', 'الإرسال ما وصلش — إعادة الإرسال' +
+        '<span class="sub">اضغط الزر تحت، ولو لسه ما وصلش خد صورة من الشاشة دي وابتعتها للمدرس.</span>' +
+        '<button type="button" id="gf-retry">إعادة الإرسال</button>');
+    });
+}
+/* ===================== المراجعة ===================== */
+function renderReview(){
+  const out = [];
+  TF.forEach(function(q,i){
+    if(state.tf[q.id]===q.a) return;
+    const mine = state.tf[q.id]===undefined ? 'لم تجب' : (state.tf[q.id] ? 'صح / True' : 'خطأ / False');
+    out.push('<div class="wrong"><span class="tag">صح وخطأ • س'+(i+1)+'</span><p class="qq en">'+esc(q.en)+'</p><p class="qa">'+esc(q.ar)+'</p>'+
+      '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+mine+'</span></div>'+
+      '<div class="line"><span class="lb">الصحيح:</span><span class="ok">'+(q.a?'صح / True':'خطأ / False')+'</span></div>'+
+      '<div class="why">'+esc(q.why)+'</div></div>');
+  });
+  MCQ.forEach(function(q,i){
+    if(state.mcq[q.id]===q.a) return;
+    const mine = state.mcq[q.id]===undefined ? 'لم تجب' : esc(q.opts[state.mcq[q.id]].en)+' — '+esc(q.opts[state.mcq[q.id]].ar);
+    out.push('<div class="wrong"><span class="tag">اختيار من متعدد • س'+(i+1)+'</span><p class="qq en">'+esc(q.en)+'</p><p class="qa">'+esc(q.ar)+'</p>'+
+      '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+mine+'</span></div>'+
+      '<div class="line"><span class="lb">الصحيح:</span><span class="ok">'+esc(q.opts[q.a].en)+' — '+esc(q.opts[q.a].ar)+'</span></div>'+
+      '<div class="why">'+esc(q.why)+'</div></div>');
+  });
+  TERMS.forEach(function(q,i){
+    if(shortScore(q)) return;
+    const mine = (state.short[q.id] || '').trim();
+    out.push('<div class="wrong"><span class="tag">المصطلحات • T'+(i+1)+'</span><p class="qq en">'+esc(q.en)+'</p><p class="qa">'+esc(q.ar)+'</p>'+
+      '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+(mine ? esc(mine) : 'لم تُكتب إجابة')+'</span></div>'+
+      '<div class="why"><b>الإجابة الصحيحة:</b> '+esc(q.model)+'</div></div>');
+  });
+  FILL.forEach(function(q,i){
+    if(shortScore(q)) return;
+    const mine = (state.short[q.id] || '').trim();
+    out.push('<div class="wrong"><span class="tag">أكمل • C'+(i+1)+'</span><p class="qq en">'+esc(q.en)+'</p><p class="qa">'+esc(q.ar)+'</p>'+
+      '<div class="line"><span class="lb">إجابتك:</span><span class="mine">'+(mine ? esc(mine) : 'لم تُكتب إجابة')+'</span></div>'+
+      '<div class="why"><b>الإجابة الصحيحة:</b> '+esc(q.model)+'</div></div>');
+  });
+  SIM_ORDER.forEach(function(k){
+    const s = SIMS[k];
+    if(s.marks >= 5) return;
+    const multi = s.out[0].length > 1;
+    let t = '<table class="tt-mini"><thead><tr>' + s.cols.map(function(c){ return '<th>'+c+'</th>'; }).join('') + '</tr></thead><tbody>';
+    s.rows.forEach(function(r,i){
+      const want = s.out[i];
+      const got = multi ? s.ans[i] : [s.ans[i]];
+      t += '<tr>' + r.map(function(v){ return '<td>'+v+'</td>'; }).join('') +
+        want.map(function(w,j){
+          const g = got[j];
+          const ok = (g === w);
+          return '<td class="'+(ok?'good':'miss')+'">'+w+(ok?'':' (إجابتك: '+(g===null||g===undefined?'—':g)+')')+'</td>';
+        }).join('') + '</tr>';
+    });
+    t += '</tbody></table>';
+    out.push('<div class="wrong sim-rev"><span class="tag">محاكاة '+esc(s.name)+' • '+s.marks+'/5</span>'+
+      '<p class="qq en">'+esc(s.en)+'</p><p class="qa">'+esc(s.ar)+'</p>'+ t +
+      '<div class="why"><b>القاعدة:</b> '+esc(s.rule.model)+'</div></div>');
+  });
+  $('rev-lead').textContent = 'تظهر هنا الأخطاء مع الإجابة الصحيحة وسببها، وجداول الحقيقة الصح للمحاكاة.';
+  $('rev-items').innerHTML = out.length ? out.join('') : '<div class="perfect">ما شاء الله — كل الإجابات صحيحة ✓</div>';
+}
+
+/* ===================== التفاعل ===================== */
+document.addEventListener('input', function(e){
+  const sa = e.target && e.target.closest ? e.target.closest('[data-short]') : null;
+  if(sa){ state.short[sa.getAttribute('data-short')] = sa.value; updateProgress(); }
+});
+
+document.addEventListener('click', function(e){
+  const t = e.target;
+  if(!t || !t.closest) return;
+
+  const tf = t.closest('[data-tf]');
+  if(tf){ const id = tf.getAttribute('data-tf'); state.tf[id] = (tf.getAttribute('data-val') === '1'); refreshQ(id); updateProgress(); return; }
+  const mc = t.closest('[data-mcq]');
+  if(mc){ const id = mc.getAttribute('data-mcq'); state.mcq[id] = Number(mc.getAttribute('data-opt')); refreshQ(id); updateProgress(); return; }
+
+  const tog = t.closest('[data-tog]');
+  if(tog){
+    const k = tog.getAttribute('data-tog'); const i = Number(tog.getAttribute('data-i'));
+    const s2 = SIMS[k];
+    s2.in[i] = s2.in[i] ? 0 : 1;
+    tog.classList.toggle('on', !!s2.in[i]);
+    tog.textContent = (i === 0 ? 'A' : 'B') + ' = ' + s2.in[i];
+    simLive(k); return;
+  }
+  const bit = t.closest('[data-bit]');
+  if(bit){
+    const k = bit.getAttribute('data-bit');
+    const row = Number(bit.getAttribute('data-row'));
+    const col = Number(bit.getAttribute('data-col'));
+    const v = Number(bit.getAttribute('data-v'));
+    const s2 = SIMS[k];
+    if(s2.checked) return;
+    if(s2.out[0].length > 1) s2.ans[row][col] = v; else s2.ans[row] = v;
+    const cell = bit.parentElement;
+    if(cell){
+      Array.prototype.forEach.call(cell.querySelectorAll('.bit'), function(b2){
+        b2.classList.toggle('sel', Number(b2.getAttribute('data-v')) === v);
+      });
+    }
+    return;
+  }
+  const rule = t.closest('[data-rule]');
+  if(rule){
+    const k = rule.getAttribute('data-rule');
+    const s2 = SIMS[k];
+    if(s2.checked) return;
+    s2.ruleAns = Number(rule.getAttribute('data-opt'));
+    const box = rule.parentElement;
+    if(box){
+      Array.prototype.forEach.call(box.querySelectorAll('.ropt'), function(b2){
+        b2.classList.toggle('on', b2 === rule);
+      });
+    }
+    return;
+  }
+  const chk = t.closest('[data-check]');
+  if(chk){ checkSim(chk.getAttribute('data-check')); return; }
+
+  if(t.closest('#btn-start')){ startExam(); return; }
+  if(t.closest('#btn-submit')){ submitExam(); return; }
+  if(t.closest('#cf-go')){ hideConfirm(); finishExam(); return; }
+  if(t.closest('#cf-back')){ hideConfirm(); return; }
+  if(t.closest('#btn-retry')){ location.reload(); return; }
+  if(t.closest('#gf-retry')){ sendScore(gfLastScore); return; }
+});
+
+renderExam();
+</script>
+</body>
+</html>
