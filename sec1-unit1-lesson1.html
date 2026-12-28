@@ -110,6 +110,16 @@ html{scroll-padding-top:calc(var(--ma-h,150px) + 8px)}
 .guide-card{top:calc(var(--ma-h,150px) + 8px)!important}
 @media(min-width:641px){.mau-title{font-size:19px}.mau-ar{font-size:15px}.mau-pill{font-size:12px}.mau-logo{width:60px;height:60px}.mau-prep-n{font-size:12px}.mau-levels .l1,.mau-levels .l2{font-size:12px}}
 </style>
+<style id="prep-strip-fix">
+/* prep-strip-fix-1: grid columns, divider clear of text (ref IMG_7037) */
+.ma-prep,.mau-prep{display:grid!important;grid-template-columns:minmax(0,62%) minmax(0,38%);gap:0!important;align-items:center;padding:4px 10px!important;box-sizing:border-box}
+.ma-prep>div:first-child,.mau-prep>div:first-child{min-width:0;padding-right:12px;box-sizing:border-box;overflow:hidden}
+.ma-prep-n,.mau-prep-n{font-size:clamp(8.5px,2.45vw,10.5px)!important;letter-spacing:-.2px;white-space:nowrap;line-height:1.3}
+.ma-prep-l,.mau-prep-l{line-height:1.3}
+.ma-levels,.mau-levels{min-width:0;margin:0!important;border-left:1px solid rgba(34,211,238,.45);padding-left:10px;box-sizing:border-box;text-align:center;line-height:1.25}
+.ma-levels .l1,.ma-levels .l2,.mau-levels .l1,.mau-levels .l2{font-size:clamp(9px,2.6vw,11px)!important;white-space:nowrap;line-height:1.25;text-align:center}
+@media(min-width:600px){.ma-prep-n,.mau-prep-n{font-size:12px!important}.ma-levels .l1,.ma-levels .l2,.mau-levels .l1,.mau-levels .l2{font-size:12.5px!important}}
+</style>
 </head>
 <body class="bg-[#0b1320] text-slate-900 min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
 <!-- header-unified-1 -->
